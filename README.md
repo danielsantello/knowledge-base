@@ -38,6 +38,7 @@ Este repositório reúne os principais comandos, conceitos e experimentos realiz
 
 ### Arquitetura
 
+- [Arquitetura em camadas com DDD e Clean Architecture](docs/architecture/layered-architecture.md)
 - REST
 - MVC
 - Clean Architecture
