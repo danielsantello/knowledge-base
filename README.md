@@ -21,7 +21,7 @@ Este repositório reúne os principais comandos, conceitos e experimentos realiz
 ### Linguagens
 
 - [Go](/languages/go/go.md)
-- PHP
+- [PHP](/languages/php/php.md)
 - Node.js
 
 ### Bancos de Dados
