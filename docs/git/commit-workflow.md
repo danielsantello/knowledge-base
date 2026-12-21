@@ -1,6 +1,6 @@
 # Revisão e publicação de commits
 
-<a href="/README.md">Base de Conhecimento</a> › Desenvolvimento › Git › Revisão e publicação de commits
+<a href="/README.md">Base de Conhecimento</a> › Desenvolvimento › <a href="README.md">Git</a> › Revisão e publicação de commits
 
 <a id="sumário"></a>
 
