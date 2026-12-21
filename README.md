@@ -14,7 +14,7 @@ Este repositório reúne os principais comandos, conceitos e experimentos realiz
 ### Desenvolvimento
 
 - [SSH - Autenticação por Chaves](docs/ssh-keys.md)
-- Git
+- [Git - revisão e publicação de commits](docs/git/commit-workflow.md)
 - GitHub
 - Composer
 - REST API
