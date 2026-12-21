@@ -18,7 +18,7 @@ Este repositório reúne os principais comandos, conceitos e experimentos realiz
 - [Git](docs/git/README.md)
 - GitHub
 - Composer
-- REST API
+- [REST API - métodos HTTP e negociação de conteúdo](docs/architecture/rest.md#métodos)
 
 ### Linguagens
 
@@ -41,7 +41,7 @@ Este repositório reúne os principais comandos, conceitos e experimentos realiz
 ### Arquitetura
 
 - [Arquitetura em camadas com DDD e Clean Architecture](docs/architecture/layered-architecture.md)
-- REST
+- [REST - Representational State Transfer](docs/architecture/rest.md)
 - MVC
 - Clean Architecture
 - Dependency Injection
