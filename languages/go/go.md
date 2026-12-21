@@ -16,9 +16,11 @@
 - [Instalação](#instalação)
 - [Comandos](#comandos)
 	- [Declaração e atribuição](#declaração-e-atribuição)
+	- [Executar, compilar e instalar](#executar-compilar-e-instalar)
 - [Biblioteca Padrão](/languages/go/standard-library/standard-library.md)
 	- [fmt](/languages/go/standard-library/fmt.md)
 - [Módulos e Pacotes](#módulos-e-pacotes)
+	- [Adicionar e organizar dependências](#adicionar-e-organizar-dependências)
 - [Testes e análise estática](testing.md)
 - [Compilação](build.md)
 - [Módulos privados e vendoring](private-modules.md)
@@ -166,6 +168,31 @@ source ~/.bashrc
 <div align="center">· · ·</div>
 
 ### Comandos
+#### Executar, compilar e instalar
+
+| Comando | Comportamento |
+| --- | --- |
+| `go run main.go` | Compila e executa o arquivo indicado como parte de um pacote main. |
+| `go run .` | Compila e executa o pacote main do diretório atual, considerando os arquivos elegíveis para a compilação. |
+| `go run ./cmd/my-app` | Executa um pacote main em outro diretório do módulo. |
+| `go build .` ou `go build` | Compila o pacote atual; se for main, produz um executável por padrão. |
+| `go install .` ou `go install` | Compila e instala o pacote atual; para comandos, instala o executável em GOBIN ou, se não definido, no diretório bin do GOPATH. |
+
+Quando um programa possui vários arquivos no mesmo pacote, prefira `go run .` a `go run main.go`, pois especificar somente um arquivo pode deixar de fora declarações dos demais.
+
+Não use `go run *` para selecionar arquivos Go: o shell expande o asterisco para nomes que podem incluir diretórios, testes, arquivos de configuração e outros itens. Mesmo `go run *.go` pode incluir arquivos de teste ou ignorar as regras normais de seleção de arquivos do pacote.
+
+Confira a configuração de instalação:
+
+```sh
+clear
+go env GOBIN GOPATH
+```
+
+Se GOBIN estiver vazio, normalmente os comandos são instalados em `$(go env GOPATH)/bin`. O diretório de instalação precisa estar no PATH para executar o comando pelo nome.
+
+Para compilação, nomes de binários e outras plataformas, consulte [Compilação](build.md).
+
 #### Declaração e atribuição
 ```go
 
@@ -215,6 +242,37 @@ module github.com/danielsantello/packaging
 
 go 1.25.0
 ```
+
+#### Adicionar e organizar dependências
+
+Quando um novo projeto precisa de um módulo, inicialize-o uma única vez, na raiz:
+
+```sh
+clear
+go mod init meu-projeto
+```
+
+Para um módulo publicado no GitHub, prefira um caminho que corresponda ao repositório:
+
+```sh
+clear
+go mod init github.com/minha-organizacao/meu-projeto
+```
+
+Depois de adicionar um import externo ao código, execute:
+
+```sh
+clear
+go mod tidy
+```
+
+O comando ajusta as dependências do módulo para corresponder aos imports do projeto e aos testes, adicionando requisitos ausentes, removendo requisitos desnecessários e atualizando `go.mod` e `go.sum` conforme necessário. Pode baixar módulos que ainda não estão disponíveis no cache. Ele não instala um executável de uso global.
+
+Para solicitar explicitamente uma dependência ou versão, use `go get caminho/do/modulo@versao` com o caminho e versão reais.
+
+Para instalar um comando externo em uma versão determinada, use `go install caminho/do/comando@versao`; com sufixo de versão, a instalação não altera as dependências do módulo do projeto.
+
+Consulte [Módulos privados e vendoring](private-modules.md) para acesso a repositórios privados e uso de `vendor/`.
 
 #### Diferença entre módulo e pacote
 ```sh

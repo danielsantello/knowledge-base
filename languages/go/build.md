@@ -8,6 +8,7 @@
 
 - [Compilação simples](#compilação)
 - [Metadados do executável](#metadados)
+- [Compilação para outros sistemas e arquiteturas](#cross-compilation)
 - [Verificação](#verificação)
 - [Referências](#referências)
 
@@ -28,6 +29,23 @@ go build -o bin/my-app ./cmd/my-app
 ```
 
 Ajuste os caminhos conforme o projeto e crie a pasta de saída, se necessário. O binário pode ser executado em ambiente compatível com a plataforma para a qual foi compilado. `go build` não executa testes.
+
+### Compilar o programa do diretório atual
+
+```sh
+clear
+go build .
+```
+
+Se o pacote atual for main, o Go gera um executável. A opção `-o` permite escolher o nome e o caminho de saída:
+
+```sh
+clear
+go build -o xpto .
+```
+
+No Windows, use explicitamente `-o xpto.exe` para gerar o nome desejado. Para um programa contido em um único arquivo, `go build main.go` também funciona, mas não inclui automaticamente os outros arquivos do pacote. Em projetos com vários arquivos, prefira indicar o pacote com `.` ou seu caminho.
+
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>
@@ -56,6 +74,46 @@ go build -trimpath \\
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>
 
+<a id="cross-compilation"></a>
+
+## Compilação para outros sistemas e arquiteturas
+
+O compilador Go transforma nosso código e as dependências usadas (incluindo os componentes necessários do runtime Go) em código executável para a plataforma de destino. Não é necessário instalar o Go na máquina de destino para executar um binário compatível; dependências externas e bibliotecas nativas podem continuar necessárias.
+
+### Consultar as plataformas
+
+```sh
+clear
+go env GOOS GOARCH
+go tool dist list
+```
+
+- GOOS: sistema operacional de destino, como linux, windows ou darwin (macOS).
+- GOARCH: arquitetura de destino, como amd64, arm64 ou 386.
+
+`x86` não é um valor de GOARCH. Para x86 de 64 bits, use amd64; para x86 de 32 bits, use 386 onde suportado. Consulte a saída de `go tool dist list` para conferir as combinações disponíveis na instalação.
+
+### Gerar executáveis multiplataforma
+
+Execute no diretório do pacote main (ou substitua o ponto pelo caminho do pacote):
+
+```sh
+clear
+mkdir -p bin
+GOOS=linux GOARCH=amd64 go build -o bin/my-app-linux-amd64 .
+GOOS=windows GOARCH=amd64 go build -o bin/my-app-windows-amd64.exe .
+GOOS=darwin GOARCH=amd64 go build -o bin/my-app-macos-amd64 .
+GOOS=darwin GOARCH=arm64 go build -o bin/my-app-macos-arm64 .
+```
+
+Os dois últimos comandos geram executáveis para Macs Intel e Apple Silicon, respectivamente. As variáveis antes de cada comando se aplicam àquela execução, sem modificar permanentemente o ambiente.
+
+Para código escrito exclusivamente em Go ou que ofereça alternativa sem cgo, pode ser possível usar `CGO_ENABLED=0`. Projetos que dependem de bibliotecas C podem precisar de um compilador C de destino, bibliotecas compatíveis e configuração específica. Compilar não comprova o funcionamento na plataforma de destino: execute testes nela quando possível.
+
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
 <a id="verificação"></a>
 
 ## Verificação
@@ -79,6 +137,7 @@ Exemplo específico: [compilação do go-cnpj-loader](https://github.com/daniels
 
 - [Go - comando go](https://pkg.go.dev/cmd/go)
 - [Go linker](https://pkg.go.dev/cmd/link).
+- [Plataformas suportadas (GOOS e GOARCH)](https://go.dev/doc/install/source).
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

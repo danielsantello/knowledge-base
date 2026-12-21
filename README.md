@@ -14,6 +14,7 @@ Este repositório reúne os principais comandos, conceitos e experimentos realiz
 ### Desenvolvimento
 
 - [SSH - Autenticação por Chaves](docs/ssh-keys.md)
+- [Git - clonagem de repositórios](docs/git/clone.md)
 - [Git - revisão e publicação de commits](docs/git/commit-workflow.md)
 - GitHub
 - Composer
