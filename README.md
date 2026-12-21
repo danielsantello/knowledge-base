@@ -7,6 +7,7 @@ Este repositório reúne os principais comandos, conceitos e experimentos realiz
 
 - [WSL](docs/wsl.md)
 - [Linux - Comando tree](docs/tree.md)
+- [Bash - variáveis de ambiente e medição de tempo](docs/bash.md)
 - [Docker](docs/docker.md)
 - [Dockerfile](docs/dockerfile.md)
 - [Docker Compose](docs/docker-compose.md)
@@ -27,7 +28,7 @@ Este repositório reúne os principais comandos, conceitos e experimentos realiz
 
 ### Bancos de Dados
 
-- MySQL
+- [MySQL - cliente de linha de comando em Docker](docs/mysql.md)
 - Redis
 - Manticore
 

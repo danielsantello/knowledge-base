@@ -2,6 +2,7 @@
 
 ## Sumário
 
+- [Validando a configuração](#validando-a-configuração)
 - [Subindo Containers](#subindo-containers)
 - [Parando Containers](#parando-containers)
 - [Exibindo Containers](#exibindo-containers)
@@ -10,6 +11,16 @@
 
 > [!TIP]
 > por padrão, cria-se um arquivo chamado `docker-compose.yaml` na pasta principal do projeto.
+
+## Validando a configuração
+
+```sh
+clear
+docker compose config --quiet
+docker compose -f compose.yaml -f compose.dev.yaml config --quiet
+```
+
+Use os mesmos arquivos, ordem e ambiente da operação pretendida. O comando valida a configuração Compose resolvida sem imprimi-la e sem criar ou reiniciar containers. Em caso de sucesso, geralmente não há saída e o código de saída é zero. Não garante que os serviços iniciem ou fiquem saudáveis. A saída sem --quiet pode conter valores sensíveis.
 
 ## Subindo Containers
 ```sh
@@ -73,7 +84,7 @@ docker compose ps
 docker compose logs -f
 docker compose down
 
-# para recriar um ambiente, garantindo que tudo seja recriado do zero
+# SOMENTE para ambientes descartáveis: remove volumes da stack e seus dados
 docker compose down -v
 docker compose up --build
 ```

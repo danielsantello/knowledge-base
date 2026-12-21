@@ -114,6 +114,21 @@ Para código escrito exclusivamente em Go ou que ofereça alternativa sem cgo, p
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>
 
+### Reduzir o tamanho do executável
+
+```sh
+clear
+mkdir -p bin
+go build -trimpath -ldflags "-s -w" -o bin/my-app ./cmd/my-app
+```
+
+As opções de linkedição -s e -w omitem informações de símbolos e depuração (a primeira implica a segunda nas versões atuais). Podem reduzir o tamanho do binário, mas dificultam diagnósticos. Combine com -X para metadados e GOOS, GOARCH e CGO_ENABLED conforme a plataforma e dependências reais.
+
+Consulte [Tags, checksums e releases no GitHub](/docs/git/releases.md) para verificar e distribuir os artefatos.
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
 <a id="verificação"></a>
 
 ## Verificação

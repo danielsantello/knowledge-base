@@ -329,6 +329,25 @@ docker inspect app
 
 > **Observação:** retorna um `JSON` com os metadados do container
 
+#### Consultar a configuração de inicialização
+
+```sh
+clear
+docker inspect my-container --format '{{json .Config.Cmd}}'
+docker inspect my-container --format '{{json .Config.Entrypoint}}'
+```
+
+Exibe os valores de Cmd e Entrypoint configurados. Não representa necessariamente todos os processos em execução. Evite compartilhar uma inspeção completa sem revisão: pode conter configurações sensíveis.
+
+#### Identificar o arquivo Compose de origem
+
+```sh
+clear
+docker inspect my-container --format '{{index .Config.Labels "com.docker.compose.project.config_files"}}'
+```
+
+Quando presente, essa label do Docker Compose registra os caminhos dos arquivos usados na criação do container. Pode estar ausente em outras formas de criação. O caminho não garante que o arquivo ainda exista ou mantenha o conteúdo original.
+
 ## Volumes
 ### Listando volumes criados
 ```sh
