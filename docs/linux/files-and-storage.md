@@ -7,6 +7,7 @@
 ## Sumário
 
 - [Listagem e padrões](#navegação)
+- [Criar diretórios e arquivos](#criação)
 - [Localizando arquivos e conteúdo](#busca)
 - [Copiando, movendo e removendo](#cópia)
 - [Espaço em disco e sistemas de arquivos](#discos)
@@ -20,6 +21,8 @@
 
 ~~~sh
 pwd
+pwd -L
+pwd -P
 cd
 cd ..
 cd -
@@ -34,7 +37,23 @@ ls -- [os]*.sh
 ls -- [!os]*.sh
 ls -- [A-Z]*.sh
 ~~~
-`pwd` mostra o diretório atual. `cd` sem argumento vai para HOME; `cd ..` sobe um nível e `cd -` volta ao diretório anterior. `-F` acrescenta indicadores de tipo aos nomes, como / para diretórios. `-l` detalha; `-a` inclui arquivos ocultos; `-h` mostra unidades legíveis; `-r` inverte a ordenação; `-R` percorre subdiretórios. Os padrões são expandidos pelo shell e distinguem maiúsculas/minúsculas conforme o ambiente. `?` corresponde a um caractere. Para visualizar uma árvore, consulte [tree](../tree.md). Para inspecionar as expansões de padrões antes de executar outro comando, use `echo *.sh` ou `printf '%s\\n' *.sh`; se nenhum arquivo corresponder, no Bash padrão o padrão permanece literal. `echo "$HOME"` exibe a expansão da variável HOME.
+`pwd` mostra o diretório atual. No Bash, `pwd -L` mostra o caminho lógico, que pode conter links simbólicos; `pwd -P` mostra o caminho físico, resolvendo esses links. `cd` sem argumento vai para HOME; `cd ..` sobe um nível e `cd -` volta ao diretório anterior. `-F` acrescenta indicadores de tipo aos nomes, como / para diretórios. `-l` detalha; `-a` inclui arquivos ocultos; `-h` mostra unidades legíveis; `-r` inverte a ordenação; `-R` percorre subdiretórios. Os padrões são expandidos pelo shell e distinguem maiúsculas/minúsculas conforme o ambiente. `?` corresponde a um caractere. Para visualizar uma árvore, consulte [tree](../tree.md). Para inspecionar as expansões de padrões antes de executar outro comando, use `echo *.sh` ou `printf '%s\n' *.sh`; se nenhum arquivo corresponder, no Bash padrão o padrão permanece literal. `echo "$HOME"` exibe a expansão da variável HOME.
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
+<a id="criação"></a>
+
+## Criar diretórios e arquivos
+
+~~~sh
+mkdir exemplo
+mkdir -p exemplo/subdiretorio
+touch exemplo/arquivo.txt
+touch -c exemplo/arquivo.txt
+stat exemplo/arquivo.txt
+~~~
+mkdir cria diretórios; -p cria pais ausentes e não falha apenas porque o diretório de destino já existe. touch cria um arquivo vazio se não existir; se existir, não altera seu conteúdo, mas por padrão atualiza os tempos de acesso e modificação. -c não cria um arquivo ausente. -a e -m modificam respectivamente acesso e modificação. stat exibe metadados; a data de mudança de inode e a data de criação não são equivalentes ao tempo de modificação.
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>
@@ -76,10 +95,12 @@ cp -iv arquivo1.txt arquivo2.txt destino/
 cp -ip arquivo.txt destino/
 cp -a origem/ destino/
 mv -i arquivo.txt novo-nome.txt
+mv -iv arquivo1.txt arquivo2.txt destino/
+rmdir diretorio-vazio/
 rm -i arquivo.txt
 rm -ri diretorio-de-teste/
 ~~~
-Com dois arquivos, cp copia o conteúdo da origem sobre o destino (se permitido); ao copiar várias origens, o último argumento deve ser um diretório existente. `cp -p` preserva metadados possíveis; `-r` copia recursivamente, `-a` preserva links e atributos conforme permissões e filesystem. `-i` pede confirmação; `-v` exibe operações. Evite `-f` e remoções recursivas forçadas como rotina. Confira o caminho e os dados antes de qualquer exclusão; a remoção com `rm` não envia para a lixeira.
+Com dois arquivos, cp copia o conteúdo da origem sobre o destino (se permitido); ao copiar várias origens, o último argumento deve ser um diretório existente. `cp -p` preserva metadados possíveis; `-r` copia recursivamente, `-a` preserva links e atributos conforme permissões e filesystem. `-i` pede confirmação; `-v` exibe operações. Evite `-f` e remoções recursivas forçadas como rotina. `mv` renomeia ou move arquivos; quando o destino já existe, pode sobrescrevê-lo, por isso use -i. Em sistemas de arquivos diferentes, mover pode envolver cópia e remoção. `rmdir` remove somente diretórios vazios; `rm -r` remove uma árvore inteira, inclusive conteúdo. `-f` dispensa confirmação e ignora arquivos inexistentes, não garante superar permissões. Confira o caminho e os dados antes de qualquer exclusão; a remoção com `rm` não envia para a lixeira.
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>
@@ -139,7 +160,7 @@ Alternativa: `dos2unix meu_script.sh`, após instalar o pacote dos2unix. Padroni
 ## Referências
 
 - [Leitura e comparação de texto](text-tools.md)
-- `man file`, `man locate`, `man cp`
+- `man file`, `man locate`, `man mkdir`, `man touch`, `man rmdir`
 
 - `man ls`, `man cp`, `man find`, `man du`, `man df`, `man lsblk`
 - [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html)

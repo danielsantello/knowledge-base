@@ -10,6 +10,7 @@
 - [Comparar duas tabelas](#comparação)
 - [INSERT IGNORE e INSERT ... SELECT](#insert-ignore)
 - [Hierarquia com WITH RECURSIVE (alternativa a CONNECT BY PRIOR)](#hierarquia)
+- [FULLTEXT — busca textual nativa](#fulltext)
 - [Referências](#referências)
 
 <a id="group-concat"></a>
@@ -113,7 +114,7 @@ A permanecerá com o resultado existente e B será inserido com NULL; C não cor
 
 ## Hierarquia com WITH RECURSIVE (alternativa a CONNECT BY PRIOR)
 
-Modelagem de lista de adjacência: cada registro tem id próprio e parent_id apontando para seu pai; NULL indica raiz. Oracle usa CONNECT BY PRIOR; em MySQL 8.0+ prefira CTE recursiva nativa. O workaround antigo com função armazenada e variáveis de sessão dependia de efeitos colaterais e ordem de avaliação, não é necessário hoje.
+Modelagem de lista de adjacência: cada registro tem id próprio e parent_id apontando para seu pai; NULL indica raiz. Oracle usa CONNECT BY PRIOR; em MySQL 8.0+ prefira CTE recursiva nativa. Os workarounds antigos com função armazenada ou procedure recursiva, variáveis de sessão e tabela temporária não são necessários hoje. A procedure antiga montava consultas dinamicamente a partir de nomes de tabelas, sem ordenação determinística por filho, com risco de injeção se identificadores não fossem validados. Não reutilize esse código como implementação moderna: a CTE evita a montagem dinâmica e a dependência do limite max_sp_recursion_depth; mantenha controle de profundidade e integridade.
 
 Exemplo autocontido, somente leitura:
 
@@ -147,6 +148,35 @@ SELECT id, parent_id, nivel,
 O termo inicial seleciona raízes; o termo recursivo encontra filhos; nivel conta a distância à raiz. O CAST do caminho no termo inicial fornece espaço para a ampliação (o exemplo limita a profundidade a 30 e usa IDs positivos de até dez dígitos). ORDER BY caminho preserva ordem de árvore; nível zero é a convenção escolhida.
 
 Em tabela persistente, use PRIMARY KEY(id), índice em parent_id e foreign key quando adequada. Uma FK não impede ciclos: valide relações, evite ciclos antes da gravação e use limites/controle de nós visitados quando percorrer grafos. O limite do exemplo evita crescimento indefinido, não garante integridade, e pode ocultar ramos profundos. Uma consulta iniciada só nas raízes não mostra ciclos desconectados nem registros órfãos. MySQL limita recursão por cte_max_recursion_depth; não aumente indiscriminadamente.
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
+<a id="fulltext"></a>
+
+## FULLTEXT — busca textual nativa
+
+Em MySQL 8.4, índices FULLTEXT podem ser usados em colunas textuais de tabelas InnoDB e MyISAM. Para um laboratório isolado MySQL, crie uma tabela fictícia nova em schema de testes (não execute sobre tabela existente):
+
+~~~sql
+CREATE TABLE lab_documentos (
+    id INT PRIMARY KEY,
+    titulo VARCHAR(150) NOT NULL,
+    corpo TEXT NOT NULL,
+    FULLTEXT KEY ft_documentos (titulo, corpo)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+INSERT INTO lab_documentos VALUES
+ (1, 'Tecnologia', 'Pesquisa e desenvolvimento'),
+ (2, 'Receitas', 'Culinária caseira');
+SELECT id, titulo
+  FROM lab_documentos
+ WHERE MATCH(titulo, corpo) AGAINST('+tecnologia' IN BOOLEAN MODE);
+SELECT id, titulo
+  FROM lab_documentos
+ WHERE titulo = 'Tecnologia';
+~~~
+
+MATCH/AGAINST procura termos indexados (o + exige a ocorrência no modo booleano; - exclui). A igualdade compara o valor sob as regras da collation e não é busca por tokens. Stopwords, tamanho mínimo do token, parser, idioma e collation afetam os resultados. Confirme que as colunas de MATCH correspondem a um índice FULLTEXT adequado; em produção avalie custo de criação/manutenção e planos. Use parâmetros para expressões fornecidas por usuários e controle sua semântica. O Sphinx usa outra sintaxe: veja [Sphinx Search](sphinx.md).
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

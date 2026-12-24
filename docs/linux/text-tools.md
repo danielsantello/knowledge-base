@@ -11,6 +11,7 @@
 - [less — visualizar por páginas](#less)
 - [grep — localizar linhas por conteúdo](#grep)
 - [diff — comparar arquivos](#diff)
+- [sort — ordenar linhas](#sort)
 - [Referências](#referências)
 
 <a id="cat"></a>
@@ -94,6 +95,23 @@ diff -u arquivo1.txt arquivo2.txt
 diff -ru pasta1/ pasta2/
 ~~~
 -u gera formato unificado; linhas com - foram removidas e linhas com + foram adicionadas, da perspectiva do primeiro para o segundo arquivo. -r compara diretórios recursivamente. Código 0 indica arquivos iguais, 1 diferenças, valores maiores indicam problemas. Use para revisar mudanças antes de sobrescrever um arquivo. Para repositórios, consulte [Git](../git/README.md).
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
+<a id="sort"></a>
+
+## sort — ordenar linhas
+
+~~~sh
+printf '%s\n' 10 2 1 | sort
+printf '%s\n' 10 2 1 | sort -n
+printf '%s\n' 10 2 1 | sort -nr
+sort -u arquivo.txt
+sort -t ';' -k2,2n dados.txt
+LC_ALL=C sort arquivo.txt
+~~~
+A ordenação padrão é textual e depende da localidade (locale). -n compara valores numéricos, -r inverte o resultado e -u elimina linhas equivalentes segundo a chave de ordenação. No exemplo com dados separados por ponto e vírgula, -t define o separador, -k2,2n ordena numericamente somente pela segunda coluna. Isso não é um parser CSV completo; campos entre aspas e separadores internos exigem outra ferramenta. LC_ALL=C define a localidade apenas para o comando, útil para ordenação reproduzível por bytes. Para gravar o resultado, use um destino diferente da entrada ou a opção -o do sort com cuidado.
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

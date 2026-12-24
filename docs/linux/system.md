@@ -9,6 +9,7 @@
 - [Identificação e ajuda](#info)
 - [Processos e memória](#processos)
 - [Hostname, relógio e usuários](#identidade)
+- [Consultar usuários e alterar senha](#usuários)
 - [Referências](#referências)
 
 <a id="info"></a>
@@ -94,11 +95,37 @@ Use somente um shell existente e permitido, listado em /etc/shells. A mudança v
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>
 
+<a id="usuários"></a>
+
+## Consultar usuários e alterar senha
+
+~~~sh
+whoami
+id
+getent passwd
+getent passwd exemplo
+users
+who
+w
+~~~
+getent passwd consulta a base de usuários via NSS, que pode incluir contas locais e de serviços/diretórios configurados; cat /etc/passwd mostra apenas o arquivo local. Nem todas as contas são usuários humanos. users lista nomes de usuários registrados como conectados (pode repetir um usuário com várias sessões); who exibe sessões e w adiciona informações de atividade. Esses comandos dependem dos registros de sessão do sistema e podem não mostrar todas as conexões em containers ou WSL.
+
+Para alterar a senha da própria conta:
+
+~~~sh
+passwd
+~~~
+
+A senha é solicitada interativamente. Não escreva credenciais em scripts, histórico ou documentação. Um administrador autorizado pode usar sudo passwd exemplo para redefinir a senha daquela conta, seguindo política de acesso. Não compartilhe /etc/shadow; ele contém hashes de senhas e dados de autenticação.
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
 <a id="referências"></a>
 
 ## Referências
 
-- `man ps`, `man free`, `man kill`, `man usermod`, `man hostnamectl`, `man timedatectl`
+- `man passwd`, `man getent`, `man who`, `man ps`, `man free`, `man kill`, `man usermod`, `man hostnamectl`, `man timedatectl`
 - [systemd — manual](https://www.freedesktop.org/software/systemd/man/latest/)
 - [update-alternatives — seleção de executáveis](update-alternatives.md)
 
