@@ -282,6 +282,8 @@ Substitua `api.example.com` pelo endereço de uma API de teste. Os exemplos não
 
 ## Referências
 
+- [Full Cycle — exemplo didático de ferramentas de API](https://github.com/codeedu/api-tools-skeleton)
+
 - [Roy Fielding — tese de doutorado, capítulo 5: REST](https://www-dev.ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm).
 - [Martin Fowler — Richardson Maturity Model](https://martinfowler.com/articles/richardsonMaturityModel.html).
 - [RFC 9110 — HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html).

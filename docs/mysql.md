@@ -6,10 +6,37 @@
 
 ## Sumário
 
+- [Criar um container local](#criar-container)
 - [Conexão interativa](#conexão)
 - [Executar uma consulta](#consulta)
 - [Automação com credenciais protegidas](#automação)
 - [Referências](#referências)
+
+<a id="criar-container"></a>
+
+## Criar um container local
+
+Crie um arquivo local `.env.mysql` com as variáveis abaixo (substitua os placeholders por credenciais distintas e fortes, mantenha o arquivo fora do Git e limite as permissões de leitura):
+
+```dotenv
+MYSQL_ROOT_PASSWORD=SUBSTITUA_POR_SENHA_ROOT
+MYSQL_DATABASE=app_db
+MYSQL_USER=app_user
+MYSQL_PASSWORD=SUBSTITUA_POR_SENHA_APP
+```
+
+```sh
+docker run -d --name my-mysql \
+  --env-file .env.mysql \
+  --mount type=volume,source=mysql_data,target=/var/lib/mysql \
+  -p 127.0.0.1:3306:3306 \
+  mysql:8.4
+```
+
+A porta é publicada apenas no loopback; remova o mapeamento se o banco for acessado apenas por outros containers na mesma rede. O volume persiste os dados. Variáveis configuram a inicialização de dados novos, não alteram senhas de bancos existentes. O uso de arquivo de ambiente evita senhas literais no comando, mas os valores podem ser inspecionados por administradores do Docker; utilize mecanismos de segredos apropriados em produção.
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
 
 <a id="conexão"></a>
 

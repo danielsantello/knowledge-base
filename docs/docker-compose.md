@@ -9,10 +9,11 @@ Para entender o funcionamento das imagens, containers e recursos do Docker, cons
 - [Parando Containers](#parando-containers)
 - [Exibindo Containers](#exibindo-containers)
 - [Exibindo Logs](#exibindo-logs)
+- [Exemplos práticos de Compose](docker-compose-examples.md)
 - [Resumo dos principais comandos](#resumo-dos-principais-comandos)
 
 > [!TIP]
-> por padrão, cria-se um arquivo chamado `docker-compose.yaml` na pasta principal do projeto.
+> por padrão, utilize `compose.yaml` (os nomes `docker-compose.yaml` e `docker-compose.yml` também são aceitos) na pasta principal do projeto.
 
 ## Validando a configuração
 
@@ -34,9 +35,9 @@ docker compose -f <nome-do-arquivo> up
 ```
 
 > [!NOTE]
-> - o comando `docker compose up` lê o arquivo `docker-compose.yaml` e cria/inicia os containers definidos nele.
+> - o comando `docker compose up` lê o arquivo Compose e cria/inicia os containers definidos nele.
 > - o parâmetro `-d` executa os containers em segundo plano (detached mode).
-> - o parâmetro `--build` força a reconstrução das imagens antes da inicialização dos containers.
+> - o parâmetro `--build` solicita a construção das imagens dos serviços com `build` (o cache continua disponível) antes da inicialização dos containers.
 > - o parâmetro `-f` permite utilizar um arquivo diferente de `docker-compose.yaml`.
 
 ## Parando Containers

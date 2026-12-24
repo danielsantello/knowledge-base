@@ -20,6 +20,7 @@ Git é um sistema distribuído de controle de versão. Esta seção reúne refer
 
 ### Autenticação
 
+- [Autenticação SSH no GitHub](github-ssh.md) - agente SSH, cadastro da chave pública e mudança do remoto.
 - [SSH - Autenticação por Chaves](/docs/ssh-keys.md) - configuração de acesso por SSH.
 
 ## Referências

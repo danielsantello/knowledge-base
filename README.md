@@ -12,8 +12,12 @@ Este repositório reúne os principais comandos, conceitos e experimentos realiz
 - [Docker](docs/docker.md)
 - [Dockerfile](docs/dockerfile.md)
 - [Docker Compose](docs/docker-compose.md)
+- [Docker Compose — Exemplos práticos](docs/docker-compose-examples.md)
+- [Docker — Segurança e análise de imagens](docs/docker-security.md)
 
 ### Desenvolvimento
+
+- [VS Code — Desenvolvimento remoto e organização do Explorer](docs/vscode.md)
 
 - [SSH - Autenticação por Chaves](docs/ssh-keys.md)
 - [Git](docs/git/README.md)

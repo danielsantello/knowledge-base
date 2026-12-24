@@ -28,6 +28,11 @@ Para entender o funcionamento das imagens, containers e recursos do Docker, cons
 	- [Acessando o terminal dentro de um container](#acessando-o-terminal-dentro-de-um-container)
 	- [Mapeando uma pasta local](#mapeando-uma-pasta-local)
  	- [Inspecionando containers](#inspecionando-containers)
+	- [Copiando arquivos entre o host e o container](#copiando-arquivos-entre-o-host-e-o-container)
+	- [Processos e consumo de recursos](#processos-e-consumo-de-recursos)
+	- [Limites de CPU e memória](#limites-de-cpu-e-memória)
+	- [Pausando e interrompendo containers](#pausando-e-interrompendo-containers)
+	- [Diagnóstico de aplicações Java](#diagnóstico-de-aplicações-java)
 - [Volumes](#volumes)
 	- [Listando volumes criados](#listando-volumes-criados)
  	- [Criando um novo volume](#criando-um-novo-volume)
@@ -38,7 +43,8 @@ Para entender o funcionamento das imagens, containers e recursos do Docker, cons
 - [Imagens](#imagens)
 	- [Listando imagens criadas](#listando-imagens-criadas)
  	- [Baixando imagens da DockerHub](#baixando-imagens-da-dockerhub)
-  	- [Removendo imagens](#removendo-imagens)
+  	- [Pesquisando imagens no Docker Hub](#pesquisando-imagens-no-docker-hub)
+   	- [Removendo imagens](#removendo-imagens)
   	- [Removendo várias imagens](#removendo-várias-imagens)
   	- [Removendo imagens não utilizadas](#removendo-imagens-não-utilizadas)
 - [Networks](#networks)
@@ -51,6 +57,8 @@ Para entender o funcionamento das imagens, containers e recursos do Docker, cons
     - [Definindo qual network usar no container](#definindo-qual-network-usar-no-container)
     - [Conectando uma network em um container existente](#conectando-uma-network-em-um-container-existente)
     - [Descobrindo o ip de um container](#descobrindo-o-ip-de-um-container)
+- [Logs](#logs)
+- [Segurança e análise de imagens](docker-security.md)
 - [Resumo dos principais comandos](#resumo-dos-principais-comandos)
   
 
@@ -87,6 +95,7 @@ sudo service docker stop
 
 ## Consultando ajuda
 ```sh
+docker version
 docker run --help
 docker ps --help
 ```
@@ -350,6 +359,63 @@ docker inspect my-container --format '{{index .Config.Labels "com.docker.compose
 
 Quando presente, essa label do Docker Compose registra os caminhos dos arquivos usados na criação do container. Pode estar ausente em outras formas de criação. O caminho não garante que o arquivo ainda exista ou mantenha o conteúdo original.
 
+### Copiando arquivos entre o host e o container
+
+```sh
+docker cp server:/tmp/relatorio.txt ./relatorio.txt
+docker cp ./config.txt server:/tmp/config.txt
+mkdir -p ./dest
+docker cp server:/tmp/origem/. ./dest/
+docker cp ./origem_folder server:/tmp/dest_folder
+```
+
+O caminho após o nome do container é interno ao container. O sufixo `/.` copia o conteúdo do diretório, e não o diretório inteiro. O diretório pai de destino precisa existir. O comando funciona também com containers parados.
+
+### Processos e consumo de recursos
+
+```sh
+docker version
+docker top server
+docker stats server
+docker stats --no-stream server
+```
+
+`docker top` lista processos; `docker stats` mostra CPU, memória, rede e I/O. Se o utilitário existir na imagem, use também `docker exec server ps -ef`.
+
+### Limites de CPU e memória
+
+```sh
+docker run -d --name exemplo-limites --cpus=1 --memory=512m nginx:alpine
+docker inspect --format '{{.HostConfig.NanoCpus}} {{.HostConfig.Memory}}' exemplo-limites
+docker update --cpus=2 --memory=1g exemplo-limites
+docker stats --no-stream exemplo-limites
+```
+
+Os limites configurados são valores máximos, não reservas dedicadas. `NanoCpus` usa bilionésimos de CPU e `Memory` é informado em bytes. Alterações feitas com `docker update` devem ser refletidas no Compose ou no procedimento de criação para sobreviver à recriação do container.
+
+### Pausando e interrompendo containers
+
+```sh
+docker pause exemplo-limites
+docker unpause exemplo-limites
+docker stop exemplo-limites
+```
+
+`pause` suspende os processos sem encerrar o container; não é possível executar novos processos nele enquanto pausado. `stop` tenta encerrar de forma ordenada. `docker kill exemplo-limites` envia SIGKILL por padrão: use apenas quando necessário, pois interrompe abruptamente a aplicação e pode causar perda de dados não gravados.
+
+### Diagnóstico de aplicações Java
+
+Em um container chamado `java-app` que possua os utilitários do JDK e permissões adequadas, identifique o PID da JVM dentro do container. Substitua `123` pelo PID encontrado:
+
+```sh
+docker exec java-app jcmd -l
+docker exec java-app jstack -l 123 > threads.txt
+docker exec java-app jmap -dump:live,format=b,file=/tmp/heapdump.hprof 123
+docker cp java-app:/tmp/heapdump.hprof ./heapdump.hprof
+```
+
+O redirecionamento de `jstack` cria um arquivo no host; o heap dump é gerado dentro do container e precisa ser copiado. Não presuma que o PID seja 1. JREs e imagens mínimas podem não conter essas ferramentas. Dumps podem causar pausas, ocupar muito espaço e conter dados sensíveis: use apenas com autorização e não versione os arquivos.
+
 ## Volumes
 ### Listando volumes criados
 ```sh
@@ -420,6 +486,16 @@ docker images
 ```sh
 docker pull ubuntu
 ```
+
+### Pesquisando imagens no Docker Hub
+
+```sh
+docker search eclipse-temurin
+docker search --limit 5 eclipse-temurin
+docker search --filter is-official=true eclipse-temurin
+```
+
+Prefira imagens com origem conhecida e versões mantidas. A marca de imagem oficial não substitui a avaliação de segurança. `docker pull nginx` usa a tag `latest` quando nenhuma tag é informada (não significa necessariamente a versão mais recente). `docker pull --all-tags nginx` baixa as tags do repositório e pode consumir muito espaço; prefira uma versão específica.
 
 ### Removendo imagens
 **Sintaxe**

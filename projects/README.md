@@ -13,7 +13,7 @@
 
 ### Laboratórios e Estudos
 
-*em construção*
+- [Full Cycle — Desafio Docker com Go](#full-cycle--desafio-docker-com-go)
 
 ### Projetos Pessoais
 
@@ -42,7 +42,13 @@ Desafio da pós-graduação em Go da Full Cycle envolvendo concorrência, requis
 
 Projetos desenvolvidos com foco no estudo e experimentação de conceitos, tecnologias e ferramentas.
 
-*em construção*
+### Full Cycle — Desafio Docker com Go
+
+Exercício do módulo Docker da Full Cycle 3.0.
+
+- [Repositório no GitHub](https://github.com/danielsantello/full-cycle-rocks)
+- [Imagem no Docker Hub (referência anotada no material de estudo)](https://hub.docker.com/r/danielsantello1982/full-cycle-rocks)
+- [Documentação de Docker](../docs/docker-concepts.md)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

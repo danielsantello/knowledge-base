@@ -17,6 +17,7 @@
 - [Limitando recursos da máquina principal](#limitando-recursos-da-máquina-principal)
 - [Pacotes básicos para instalar nas distribuições Ubuntu](#pacotes-básicos-para-instalar-nas-distribuições-ubuntu)
 - [Resumo dos principais comandos](#resumo-dos-principais-comandos)
+- [Referências](#referências)
 
 ## Atualizando o WSL
 ```sh
@@ -125,3 +126,9 @@ wsl --install -d Ubuntu
 wsl --shutdown
 wsl --unregister Ubuntu
 ```
+
+## Referências
+
+- [Configurações avançadas do WSL (.wslconfig)](https://learn.microsoft.com/pt-br/windows/wsl/wsl-config#configuration-setting-for-wslconfig)
+- [WSL2 + Docker — material de estudo](https://github.com/codeedu/wsl2-docker-quickstart)
+- [VS Code — Desenvolvimento remoto](vscode.md)

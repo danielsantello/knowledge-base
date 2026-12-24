@@ -260,6 +260,11 @@ Documentação complementar nesta base:
 - [Docker — comandos](docker.md)
 - [Dockerfile — construção e publicação](dockerfile.md)
 - [Docker Compose — gerenciamento de aplicações](docker-compose.md)
+- [Docker Compose — exemplos práticos](docker-compose-examples.md)
+- [Docker — segurança e análise de imagens](docker-security.md)
+- [Red Hat — o que é o kernel Linux?](https://www.redhat.com/pt-br/topics/linux/what-is-the-linux-kernel)
+- [Referência complementar — redes Docker](https://stack.desenvolvedor.expert/appendix/docker/rede.html)
+- [Referência complementar — armazenamento Docker](https://stack.desenvolvedor.expert/appendix/docker/armazenamento.html)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 

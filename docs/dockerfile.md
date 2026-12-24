@@ -7,6 +7,7 @@ Para entender o funcionamento das imagens, containers e recursos do Docker, cons
 - [Criando imagens](#criando-imagens)
 - [Adicionando tags](#adicionando-tags)
 - [Publicando imagens](#publicando-imagens)
+  - [Autenticação com token de acesso](#autenticação-com-token-de-acesso)
 - [Instruções](#instruções)
 - [Exemplos](#exemplos)
 	- [Hello World](#hello-world)
@@ -96,6 +97,27 @@ docker push danielsantello1982/app:latest
 > ```sh
 > docker login
 > ```
+
+### Autenticação com token de acesso
+
+No Docker Hub, crie um token pessoal com as permissões mínimas necessárias. No Bash, informe-o interativamente sem gravá-lo no histórico:
+
+```sh
+read -r -p "Usuário Docker Hub: " DOCKERHUB_USER
+read -rs -p "Token Docker Hub: " DOCKERHUB_TOKEN
+printf '\n'
+printf '%s\n' "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USER" --password-stdin
+unset DOCKERHUB_TOKEN
+```
+
+Depois de autenticar, use o namespace correto:
+
+```sh
+docker tag exemplo1:latest "${DOCKERHUB_USER}/exemplo1:1.0"
+docker push "${DOCKERHUB_USER}/exemplo1:1.0"
+```
+
+Confirme a visibilidade do repositório antes de publicar. Configure um gerenciador de credenciais e nunca coloque tokens em comandos literais, Dockerfiles ou arquivos versionados. Em CI, use o armazenamento de segredos da plataforma. Consulte [docker login](https://docs.docker.com/reference/cli/docker/login/).
 
 ## Instruções
 - `FROM` → define a imagem base utilizada na construção da nova imagem
@@ -326,64 +348,37 @@ CMD [ "--host=0.0.0.0" ]
 ```
 
 O segundo arquivo chamado `Dockerfile.nginx`:
+
 ```dockerfile
-FROM nginx:1.15.0-alpine
-
-RUN rm /etc/nginx/conf.d/default.conf
-COPY nginx.conf /etc/nginx/conf.d
-
-RUN mkdir -p /var/www/public && \
-    touch /var/www/public/index.php
+FROM nginx:alpine
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 ```
 
-Criar também um outro arquivo chamado `nginx.conf`:
+Criar também `nginx.conf`:
+
 ```nginx
 server {
     listen 80;
-    index index.php index.html;
-    root /var/www/laravel/public;
-
-    add_header X-Frame-Options "SAMEORIGIN";
-    add_header X-XSS-Protection "1; mode=block";
-    add_header X-Content-Type-Options "nosniff";
-
-    charset utf-8;
-
-    location ~ \.php$ {
-        fastcgi_split_path_info ^(.+\.php)(/.+)$;
-        fastcgi_pass laravel:9000;
-        fastcgi_param SCRIPT_FILENAME /var/www/public/index.php;
-        include fastcgi_params;
-    }
-
     location / {
-        try_files $uri $uri/ /index.php?$query_string;
-    }
-
-    location = /favicon.ico { access_log off; log_not_found off; }
-    location = /robots.txt  { access_log off; log_not_found off; }
-
-    error_page 404 /index.php;
-
-    location ~ /\.(?!well-known).* {
-        deny all;
+        proxy_pass http://laravel:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
     }
 }
 ```
 
-Criar uma rede do tipo `bridge` chamada `net01`:
+> [!NOTE]
+> Este exemplo é didático: `php artisan serve` atende HTTP na porta 8000, não FastCGI na 9000. Em produção, configure um servidor adequado, como PHP-FPM com FastCGI, e faça o deploy dos arquivos da aplicação corretamente.
+
+Criar a rede:
+
 ```sh
 docker network create --driver bridge net01
 ```
 
-> [!IMPORTANT]
-> Os containers precisam estar na mesma rede Docker para que o Nginx consiga localizar o container Laravel através do nome:
->
-> ```text
-> fastcgi_pass laravel:9000;
-> ```
->
-> Nesse caso, `laravel` é o nome atribuído ao container durante sua criação.
+Os containers precisam compartilhar a rede para que o nome `laravel` seja resolvido.
 
 Fazer o build das duas imagens:
 ```sh
@@ -394,7 +389,7 @@ docker build -f Dockerfile.nginx -t danielsantello1982/nginx:latest .
 Rodar as duas imagens:
 ```sh
 docker run --rm -d --network net01 --name laravel danielsantello1982/laravel:latest
-docker run --rm -d --network net01 -p 8080:80 --name nginx danielsantello1982/nginx:latest
+docker run --rm -d --network net01 -p 127.0.0.1:8080:80 --name nginx danielsantello1982/nginx:latest
 ```
 
 Depois, basta acessar: `http://localhost:8080`
