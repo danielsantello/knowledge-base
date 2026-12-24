@@ -17,6 +17,7 @@ Para entender o funcionamento das imagens, containers e recursos do Docker, cons
 	- [Nginx com Arquivos Locais](#nginx-com-arquivos-locais)
 	- [Laravel](#laravel)
 	- [Laravel utilizando Nginx como Proxy Reverso](#laravel-utilizando-nginx-como-proxy-reverso)
+	- [Laravel com Nginx e PHP-FPM (multi-stage)](#laravel-com-nginx-e-php-fpm-multi-stage)
  	- [Node](#node)
 - [Resumo dos principais comandos](#resumo-dos-principais-comandos)
 
@@ -398,6 +399,170 @@ O Nginx atuará como proxy reverso, encaminhando as requisições para o contain
 
 > [!NOTE]
 > Este exemplo tem finalidade didática e demonstra a comunicação entre containers utilizando Nginx como proxy reverso para uma aplicação Laravel executada através do comando php artisan serve. Em ambientes de produção é mais comum utilizar Nginx em conjunto com PHP-FPM.
+
+### Laravel com Nginx e PHP-FPM (multi-stage)
+
+Diferentemente do exemplo anterior, o Nginx encaminha requisições ao PHP-FPM por **FastCGI**, na porta 9000. O PHP-FPM não é um servidor HTTP.
+
+```mermaid
+flowchart LR
+    B["Navegador"] -->|HTTP| N["Nginx"]
+    N -->|FastCGI| P["PHP-FPM"]
+    P --> L["Laravel"]
+    N --> S["Arquivos estáticos em public/"]
+```
+
+O build multi-stage permite preparar a aplicação uma única vez e gerar duas imagens: uma com o código e as dependências PHP, outra com os arquivos públicos e a configuração Nginx. Isso evita usar um `index.php` vazio no Nginx e mantém caminhos coerentes nos dois containers.
+
+#### Pré-requisitos
+
+Utilize a raiz de um projeto Laravel existente, compatível com PHP 8.4, que contenha `composer.json`, `composer.lock`, `artisan`, `public/` e `storage/`. Caso esteja iniciando um projeto, crie-o previamente com o Composer. Ajuste as extensões PHP conforme as dependências reais; este exemplo inclui ZIP e PDO MySQL. Se o projeto usar Vite, gere os assets antes do build ou inclua um estágio Node para compilá-los.
+
+Crie `.dockerignore`:
+
+```text
+.git
+.env
+.env.*
+vendor
+node_modules
+storage/logs/*
+```
+
+Não inclua chaves, credenciais ou arquivos de ambiente reais na imagem. Acrescente também os arquivos específicos do projeto que contêm segredos.
+
+#### Dockerfile multi-stage
+
+```dockerfile
+FROM php:8.4-fpm AS php-base
+
+WORKDIR /var/www
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends libzip-dev unzip git && \
+    docker-php-ext-install zip pdo_mysql && \
+    rm -rf /var/lib/apt/lists/*
+
+FROM php-base AS builder
+
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+COPY . .
+RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+
+FROM php-base AS laravel
+
+COPY --from=builder /var/www /var/www
+RUN chown -R www-data:www-data storage bootstrap/cache
+EXPOSE 9000
+CMD ["php-fpm"]
+
+FROM nginx:alpine AS nginx
+
+COPY --from=builder /var/www/public /var/www/public
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+```
+
+O estágio `builder` instala as dependências; os estágios `laravel` e `nginx` são selecionados separadamente com `target`. Ambos recebem arquivos do mesmo estágio de build. O PHP-FPM utiliza a mesma família de imagem e extensões usadas pelo Composer, evitando incompatibilidades entre o build e o runtime.
+
+#### nginx.conf
+
+```nginx
+server {
+    listen 80;
+    root /var/www/public;
+    index index.php;
+    charset utf-8;
+
+    add_header X-Content-Type-Options nosniff;
+    add_header X-Frame-Options SAMEORIGIN;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location = /index.php {
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /var/www/public/index.php;
+        fastcgi_pass laravel:9000;
+    }
+
+    location ~* \.php(?:/|$) {
+        return 404;
+    }
+
+    location ~ /\.(?!well-known(?:/|$)) {
+        deny all;
+    }
+}
+```
+
+- `root` aponta exclusivamente para `public/`.
+- `try_files` entrega arquivos estáticos existentes e encaminha outras rotas ao front controller, preservando a query string.
+- `SCRIPT_FILENAME` indica o caminho do script no container PHP-FPM (não apenas no Nginx).
+- Apenas `index.php` pode ser executado via FastCGI; outros caminhos PHP são bloqueados.
+- `laravel` é o nome do serviço Docker na rede.
+
+#### compose.yaml
+
+```yaml
+services:
+  laravel:
+    build:
+      context: .
+      target: laravel
+    env_file:
+      - .env.runtime
+  nginx:
+    build:
+      context: .
+      target: nginx
+    depends_on:
+      - laravel
+    ports:
+      - "127.0.0.1:8080:80"
+```
+
+Crie `.env.runtime` local (não versione). Para um teste simples sem banco de dados:
+
+```dotenv
+APP_ENV=local
+APP_DEBUG=false
+APP_KEY=
+APP_URL=http://127.0.0.1:8080
+SESSION_DRIVER=file
+CACHE_STORE=file
+QUEUE_CONNECTION=sync
+LOG_CHANNEL=stderr
+```
+
+```sh
+docker compose config --quiet
+docker compose build
+docker compose run --rm --no-deps laravel php artisan key:generate --show
+```
+
+Copie a chave gerada para `APP_KEY` em `.env.runtime`, mantendo o valor privado e estável. Depois:
+
+```sh
+docker compose up -d
+docker compose ps
+docker compose logs laravel nginx
+curl -i http://127.0.0.1:8080/up
+```
+
+A rota `/up` é o endpoint padrão de saúde em versões recentes do Laravel, quando habilitado no projeto. Para outros projetos, teste uma rota existente.
+
+A porta 9000 não precisa ser publicada no host. O exemplo utiliza a rede padrão do Compose e publica somente o Nginx no loopback. `depends_on` define ordem de inicialização, mas não garante prontidão.
+
+> [!NOTE]
+> Este é um modelo didático de deploy, não uma stack produtiva pronta. Em produção, selecione versões/digests, configure segredos, HTTPS, banco de dados e migrações, healthchecks e armazenamento persistente para uploads ou outros dados que devam sobreviver à recriação; configure também como servir esses arquivos pelo Nginx. Se houver alterações de dependências ou assets, reconstrua ambas as imagens. Os comandos não foram executados como parte desta documentação.
+
+Referências:
+
+- [Docker — Multi-stage builds](https://docs.docker.com/build/building/multi-stage/)
+- [Laravel — Deployment](https://laravel.com/docs/12.x/deployment)
+- [Nginx — FastCGI module](https://nginx.org/en/docs/http/ngx_http_fastcgi_module.html)
+- [Docker Compose — Exemplos práticos](docker-compose-examples.md)
 
 ### Node
 #### Passo 1 - Criar o projeto
