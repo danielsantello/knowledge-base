@@ -1,5 +1,7 @@
 # Dockerfile
 
+Para entender o funcionamento das imagens, containers e recursos do Docker, consulte [Docker — Conceitos e arquitetura](docker-concepts.md).
+
 ## Sumário
 
 - [Criando imagens](#criando-imagens)
@@ -29,7 +31,7 @@
 `docker build --no-cache -f <nome-do-arquivo-dockerfile> -t <namespace>/<nome-da-imagem>:<versão> .`
 
 > [!NOTE]
-> - o parâmetro `--no-cache` força a execução de todas as instruções do Dockerfile novamente, ignorando o cache de camadas utilizado em builds anteriores. A imagem base somente será baixada novamente caso não exista localmente ou esteja desatualizada.
+> - o parâmetro `--no-cache` força a execução de todas as instruções do Dockerfile novamente, ignorando o cache de camadas utilizado em builds anteriores. Para solicitar a consulta de versões mais recentes das imagens base, utilize `--pull`; essa opção é independente de `--no-cache`.
 
 **Exemplos de uso:**
 ```sh
