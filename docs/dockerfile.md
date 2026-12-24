@@ -567,36 +567,29 @@ Referências:
 ### Node
 #### Passo 1 - Criar o projeto
 
-Executar o seguinte container:
+Em uma pasta vazia, execute o Node.js 22 em um container temporário para inicializar a aplicação:
+
 ```sh
-docker run --rm -it -v $(pwd)/:/usr/src/app -p 3000:3000 --name node node:22 bash
+docker run --rm -it --user "$(id -u):$(id -g)" \
+  --env HOME=/tmp \
+  --mount type=bind,source="$(pwd)",target=/usr/src/app \
+  -w /usr/src/app node:22 bash
 ```
 
-> [!NOTE]
->
-> O parâmetro -v cria um mapeamento entre uma pasta da máquina local e uma pasta do container.
->
-> Nesse exemplo:
-> 
-> - `$(pwd)` → diretório atual da máquina local
-> - `/usr/src/app` → diretório dentro do container
->
-> Dessa forma, os arquivos criados dentro do container ficam persistidos na máquina local.
+O bind mount mantém os arquivos criados no diretório local. Em Linux/WSL, `--user` evita criar arquivos do projeto pertencentes ao root.
 
-Dentro do container, executar:
+Dentro do container:
+
 ```sh
-cd /usr/src/app
 npm init -y
-npm install express
+npm install --save-exact express@5.2.1
+exit
 ```
 
-> **Resultado:**  
-> - criará o arquivo `package.json`  
-> - criará o arquivo `package-lock.json`  
-> - instalará a dependência `express`  
-> - criará a pasta `node_modules`
+A versão acima corresponde à dependência usada no exemplo; em projetos novos, selecione uma versão mantida. Isso cria `package.json`, `package-lock.json` e `node_modules/`. Versione os dois arquivos JSON junto ao código em um projeto real; a pasta `node_modules` é gerada e não deve ser versionada.
 
-Criar um arquivo chamado `index.js` na pasta do projeto:
+Crie `index.js`:
+
 ```javascript
 const express = require('express')
 const app = express()
@@ -606,44 +599,74 @@ app.get('/', (req, res) => {
     res.send('<h1>Rodando pelo Node</h1>')
 })
 
-app.listen(port, ()=> {
+app.listen(port, '0.0.0.0', () => {
     console.log('Rodando na porta ' + port)
 })
 ```
 
 #### Passo 2 - Criar a imagem
 
-Criar o Dockerfile:
+Crie um arquivo `.dockerignore`:
+
+```text
+node_modules
+.git
+.env
+.env.*
+npm-debug.log*
+```
+
+Acrescente outros arquivos locais que contenham segredos ou não façam parte da aplicação.
+
+Crie o Dockerfile:
+
 ```dockerfile
 FROM node:22
 
 WORKDIR /usr/src/app
 
-COPY . /usr/src/app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+
+COPY --chown=node:node . .
+
+ENV NODE_ENV=production
+USER node
 
 EXPOSE 3000
 
-CMD ["node","index.js"]
+CMD ["node", "index.js"]
 ```
 
-> **Observações:**  
-> o comando `COPY` copiará todo o conteúdo do diretório atual para dentro da imagem, incluindo os arquivos `index.js`, `package.json` e demais arquivos do projeto.  
-> o comando `EXPOSE` documenta a porta utilizada pela aplicação dentro do container. Ele não publica automaticamente a porta para a máquina host.
+- `npm ci` instala as dependências conforme o lockfile, dentro do ambiente Linux da imagem. Exige que `package.json` e `package-lock.json` sejam consistentes.
+- `--omit=dev` evita instalar dependências de desenvolvimento no runtime.
+- Copiar os manifests antes do código permite reaproveitar o cache da instalação quando apenas o código muda.
+- `.dockerignore` impede que `node_modules` local sobrescreva as dependências instaladas no container. Não dependa de módulos compilados na máquina host.
+- `USER node` utiliza um usuário sem privilégios de root, disponível na imagem oficial.
+- `EXPOSE 3000` documenta a porta interna, sem publicá-la no host.
 
-Fazer o build da imagem e executar o container:
+Fazer o build e executar:
+
 ```sh
-docker build -t danielsantello1982/node:latest .
-docker run --rm -p 3000:3000 --name node danielsantello1982/node:latest
+docker build -t exemplo-node:local .
+docker run --rm -p 127.0.0.1:3000:3000 --name exemplo-node exemplo-node:local
 ```
 
-Depois, basta acessar: `http://localhost:3000`
+Em outro terminal:
 
-> **Resultado:**
-> - criará uma imagem baseada em Node.js  
-> - copiará os arquivos da aplicação para a imagem  
-> - exporá a porta 3000  
-> - iniciará a aplicação através do comando `node index.js`  
-> - disponibilizará a aplicação em `http://localhost:3000`
+```sh
+curl http://127.0.0.1:3000/
+```
+
+Resultado esperado:
+
+```html
+<h1>Rodando pelo Node</h1>
+```
+
+O mapeamento publica apenas no loopback. A aplicação escuta em `0.0.0.0` dentro do container para permitir a conexão. O exemplo é didático; para uma aplicação real, utilize versões controladas e monitore vulnerabilidades.
+
+Referências: [npm ci](https://docs.npmjs.com/cli/npm-ci/) e [Docker — Node.js](https://docs.docker.com/guides/nodejs/).
 
 ## Resumo dos principais comandos
 ```sh
