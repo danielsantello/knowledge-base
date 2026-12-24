@@ -6,7 +6,8 @@ Este repositório reúne os principais comandos, conceitos e experimentos realiz
 ### Infraestrutura
 
 - [WSL](docs/wsl.md)
-- [Linux - Comando tree](docs/tree.md)
+- [Linux](docs/linux/README.md)
+  - [Comando tree](docs/tree.md)
 - [Bash - variáveis de ambiente e medição de tempo](docs/bash.md)
 - [Docker — Conceitos e arquitetura](docs/docker-concepts.md)
 - [Docker](docs/docker.md)
@@ -14,9 +15,13 @@ Este repositório reúne os principais comandos, conceitos e experimentos realiz
 - [Docker Compose](docs/docker-compose.md)
 - [Docker Compose — Exemplos práticos](docs/docker-compose-examples.md)
 - [Docker — Segurança e análise de imagens](docs/docker-security.md)
+- [Apache e Nginx](docs/web-servers.md)
+- [Certbot — Certificados TLS](docs/certbot.md)
 
 ### Desenvolvimento
 
+- [Electron — Aplicações desktop](docs/electron.md)
+- [Bootstrap — Grid responsivo e breakpoints](docs/bootstrap-breakpoints.md)
 - [VS Code — Desenvolvimento remoto e organização do Explorer](docs/vscode.md)
 
 - [SSH - Autenticação por Chaves](docs/ssh-keys.md)
@@ -34,6 +39,7 @@ Este repositório reúne os principais comandos, conceitos e experimentos realiz
 ### Bancos de Dados
 
 - [MySQL - cliente de linha de comando em Docker](docs/mysql.md)
+- [MySQL 8.4 — Administração e diagnóstico](docs/mysql-admin.md)
 - Redis
 - Manticore
 

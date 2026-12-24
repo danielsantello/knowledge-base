@@ -12,6 +12,7 @@ Git é um sistema distribuído de controle de versão. Esta seção reúne refer
 
 ### Repositórios
 
+- [Remotos, tags e repositórios bare](remotes-and-tags.md) - configuração de remotos, consulta por versão e repositórios sem árvore de trabalho.
 - [Clonagem de repositórios](clone.md) - clonagem completa, no diretório atual e cópia de uma pasta específica.
 
 ### Fluxo de trabalho

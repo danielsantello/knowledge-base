@@ -4,6 +4,8 @@
 
 <a id="sumário"></a>
 
+Para monitoramento, replicação, backup e metadados, consulte [MySQL 8.4 — Administração e diagnóstico](mysql-admin.md).
+
 ## Sumário
 
 - [Criar um container local](#criar-container)

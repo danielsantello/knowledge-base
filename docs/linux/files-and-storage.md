@@ -1,0 +1,135 @@
+# Linux — Arquivos, diretórios e discos
+
+[Base de Conhecimento](../../README.md) › [Linux](README.md)
+
+<a id="sumário"></a>
+
+## Sumário
+
+- [Listagem e padrões](#navegação)
+- [Localizando arquivos e conteúdo](#busca)
+- [Copiando, movendo e removendo](#cópia)
+- [Espaço em disco e sistemas de arquivos](#discos)
+- [Redimensionamento de discos virtuais](#resize)
+- [Finais de linha CRLF e LF](#finais)
+- [Referências](#referências)
+
+<a id="navegação"></a>
+
+## Listagem e padrões
+
+~~~sh
+pwd
+ls -lah
+ls -ltr
+ls -R ./src
+ls -- *.sh
+ls -- ????.sh
+ls -- [os]*.sh
+ls -- [!os]*.sh
+ls -- [A-Z]*.sh
+~~~
+`-l` detalha; `-a` inclui arquivos ocultos; `-h` mostra unidades legíveis; `-r` inverte a ordenação; `-R` percorre subdiretórios. Os padrões são expandidos pelo shell e distinguem maiúsculas/minúsculas conforme o ambiente. `?` corresponde a um caractere. Para visualizar uma árvore, consulte [tree](../tree.md).
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
+<a id="busca"></a>
+
+## Localizando arquivos e conteúdo
+
+~~~sh
+find . -maxdepth 1 -type f -printf '.' | wc -c
+find /etc -type f -name 'php.ini'
+find /etc -type f -name '*.conf'
+find . -type d -name 'cache'
+grep -R -n -- 'texto procurado' ./src
+command -v curl
+~~~
+O primeiro comando conta somente arquivos regulares naquele nível (sem depender de nomes com quebra de linha). Prefira restringir o caminho a pesquisar. Em sistemas GNU/Linux, `locate` consulta um índice, não o disco diretamente. Em Debian/Ubuntu, quando disponível, instale `plocate` e atualize o índice:
+
+~~~sh
+sudo apt install plocate
+sudo updatedb
+locate libcurl.so.4
+~~~
+Para comandos do shell, `command -v` também encontra built-ins; `which` normalmente procura executáveis no PATH.
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
+<a id="cópia"></a>
+
+## Copiando, movendo e removendo
+
+~~~sh
+cp -ip arquivo.txt destino/
+cp -a origem/ destino/
+mv -i arquivo.txt novo-nome.txt
+rm -i arquivo.txt
+rm -ri diretorio-de-teste/
+~~~
+`cp -p` preserva metadados possíveis; `-r` copia recursivamente, `-a` preserva links e atributos conforme permissões e filesystem. `-i` pede confirmação; `-v` exibe operações. Evite `-f` e remoções recursivas forçadas como rotina. Confira o caminho e os dados antes de qualquer exclusão; a remoção com `rm` não envia para a lixeira.
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
+<a id="discos"></a>
+
+## Espaço em disco e sistemas de arquivos
+
+~~~sh
+df -h
+df -h -x tmpfs -x devtmpfs
+df -kh /var
+du -sh ./storage
+du -sb ./storage
+du -sk ./storage
+du -sm ./storage
+lsblk -f
+findmnt
+~~~
+`df` mede espaço do sistema de arquivos; `du` estima uso de arquivos e diretórios. No GNU du, `-b` mostra tamanho aparente em bytes; `-k` e `-m` usam blocos de 1024 e 1048576 bytes. Não combine essas opções com `-h` esperando valores fixos. A diferença entre `df` e `du` pode envolver arquivos removidos ainda abertos por processos, permissões, montagens e metadados. `lsblk -f` mostra filesystem e UUID; `findmnt` mostra pontos de montagem.
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
+<a id="resize"></a>
+
+## Redimensionamento de discos virtuais
+
+A expansão de um disco virtual não amplia automaticamente suas partições e sistemas de arquivos. Em VirtualBox, com máquina desligada, backup validado e formato de disco compatível, consulte `VBoxManage modifymedium disk` na documentação oficial. No convidado, identifique partições com `lsblk -f`, `findmnt` e `fdisk -l`. Procedimentos de expansão dependem de LVM, tipo de filesystem, posição da partição e layout. `resize2fs` é para ext2/3/4, não para XFS. Não delete a swap nem altere o fstab genericamente; preserve UUIDs e plano de recuperação. [VirtualBox — VBoxManage](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/vboxmanage.html).
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
+<a id="finais"></a>
+
+## Finais de linha CRLF e LF
+
+O erro `/bin/bash^M: bad interpreter` pode ser causado por finais de linha CRLF em scripts executados no Linux. Inspecione primeiro:
+
+~~~sh
+file meu_script.sh
+sed -n '1,3l' meu_script.sh
+~~~
+Em um arquivo de texto sob sua responsabilidade, faça backup e converta:
+
+~~~sh
+sed -i.bak 's/\r$//' meu_script.sh
+chmod u+x meu_script.sh
+~~~
+Alternativa: `dos2unix meu_script.sh`, após instalar o pacote dos2unix. Padronize no Git com [.gitattributes](../git/setup.md#eol).
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
+<a id="referências"></a>
+
+## Referências
+
+- `man ls`, `man cp`, `man find`, `man du`, `man df`, `man lsblk`
+- [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html)
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
