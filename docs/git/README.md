@@ -6,6 +6,10 @@ Git é um sistema distribuído de controle de versão. Esta seção reúne refer
 
 ## Conteúdo
 
+### Configuração inicial
+
+- [Instalação, configuração e novo repositório](setup.md) - identidade, finais de linha, permissões e primeiro commit.
+
 ### Repositórios
 
 - [Clonagem de repositórios](clone.md) - clonagem completa, no diretório atual e cópia de uma pasta específica.
@@ -24,5 +28,15 @@ Git é um sistema distribuído de controle de versão. Esta seção reúne refer
 - [SSH - Autenticação por Chaves](/docs/ssh-keys.md) - configuração de acesso por SSH.
 
 ## Referências
+
+### Folhas de consulta rápida (PDF)
+
+- [Git Cheat Sheet — GitHub Education (inglês)](https://education.github.com/git-cheat-sheet-education.pdf) - resumo de duas páginas, edição histórica; alguns links de instalação são antigos.
+- [GitHub — Folha de Dicas de Git (português do Brasil)](https://training.github.com/downloads/pt_BR/github-git-cheat-sheet.pdf) - versão em português para consulta e impressão.
+- [GitHub Training Kit — todas as versões](https://training.github.com/) - materiais oficiais e idiomas disponíveis.
+
+Os PDFs são disponibilizados pelos seus autores nos links de origem. Atenção: comandos como `git reset --hard` e `git stash drop` podem descartar alterações; leia a documentação antes de utilizá-los.
+
+### Documentação
 
 - [Documentação oficial do Git](https://git-scm.com/docs).
