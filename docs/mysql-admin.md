@@ -15,6 +15,7 @@
 - [Backup lógico e restauração](#backup)
 - [Serviço, acesso remoto e diretório de dados](#acesso)
 - [Funções SQL úteis](#funções)
+- [Tuning e ferramentas de diagnóstico](#tuning)
 - [Referências](#referências)
 
 <a id="autenticação"></a>
@@ -194,6 +195,31 @@ SELECT SUBSTRING_INDEX(
        ) AS uf;
 ~~~
 O segundo exemplo retorna uf, extraindo o segundo componente de um caminho delimitado. A função SUBSTRING_INDEX não garante ausência de valor quando a posição solicitada não existe; valide a estrutura quando extrair partes de dados reais.
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
+<a id="tuning"></a>
+
+## Tuning e ferramentas de diagnóstico
+
+O antigo tuning-primer.sh (versão 1.99, de 2018) automatizava verificações de memória, I/O, InnoDB, conexões e logs. Não é uma referência validada para MySQL 8.4. O script também procura credenciais de outros serviços, pode gravá-las em ~/.my.cnf e imprimi-las; não execute nem incorpore a cópia antiga. Para referência histórica, o projeto identificado no cabeçalho é [BMDan/tuning-primer.sh](https://github.com/BMDan/tuning-primer.sh).
+
+Prefira as métricas nativas do servidor, coletadas durante uma janela representativa de carga:
+
+~~~sql
+SHOW GLOBAL STATUS LIKE 'Uptime';
+SHOW GLOBAL STATUS LIKE 'Innodb_buffer_pool_read%';
+SHOW GLOBAL STATUS LIKE 'Threads_connected';
+SHOW GLOBAL STATUS LIKE 'Max_used_connections';
+SHOW VARIABLES LIKE 'innodb_buffer_pool_size';
+SELECT query, exec_count, total_latency AS total_ps, avg_latency AS media_ps
+  FROM sys.x$statement_analysis
+ ORDER BY total_latency DESC
+ LIMIT 10;
+~~~
+
+A visão x$statement_analysis retorna latências numéricas em picossegundos, adequadas para ordenação. A visão sys depende da instrumentação e permissões do Performance Schema. Os contadores acumulados devem ser avaliados ao longo do tempo e no contexto da carga. Verifique memória efetivamente disponível ao processo/container, I/O, concorrência, planos e índices. Não aplique recomendações automáticas sem testar e medir; alterações que melhorem um indicador isolado podem piorar o sistema. Consulte [MySQL 8.4 — sys Schema](https://dev.mysql.com/doc/refman/8.4/en/sys-schema.html).
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

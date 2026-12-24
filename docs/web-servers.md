@@ -132,6 +132,7 @@ ServerTokens e ServerSignature reduzem informações expostas, não corrigem vul
 - [Apache — mod_expires](https://httpd.apache.org/docs/2.4/mod/mod_expires.html)
 - [Nginx — controle de processos](https://nginx.org/en/docs/control.html)
 - [Certbot](certbot.md)
+- [OpenSSL — TLS e certificados](openssl.md)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

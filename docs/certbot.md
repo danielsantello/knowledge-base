@@ -88,6 +88,7 @@ O comando de revogação não é rotina de renovação. Antes de remover uma lin
 - [Certbot — User Guide](https://eff-certbot.readthedocs.io/en/latest/using.html)
 - [Let's Encrypt — Challenge Types](https://letsencrypt.org/docs/challenge-types/)
 - [Apache e Nginx](web-servers.md)
+- [OpenSSL — inspeção e certificados de laboratório](openssl.md)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

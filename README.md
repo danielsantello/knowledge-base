@@ -17,9 +17,13 @@ Este repositório reúne os principais comandos, conceitos e experimentos realiz
 - [Docker — Segurança e análise de imagens](docs/docker-security.md)
 - [Apache e Nginx](docs/web-servers.md)
 - [Certbot — Certificados TLS](docs/certbot.md)
+- [OpenSSL — TLS e certificados](docs/openssl.md)
+- [Postfix — Diagnóstico de e-mail e filas](docs/postfix.md)
 
 ### Desenvolvimento
 
+- [Expressões regulares](docs/regex.md)
+- [ngrok — Teste local de webhooks](docs/ngrok.md)
 - [Electron — Aplicações desktop](docs/electron.md)
 - [Bootstrap — Grid responsivo e breakpoints](docs/bootstrap-breakpoints.md)
 - [VS Code — Desenvolvimento remoto e organização do Explorer](docs/vscode.md)
@@ -40,7 +44,7 @@ Este repositório reúne os principais comandos, conceitos e experimentos realiz
 
 - [MySQL - cliente de linha de comando em Docker](docs/mysql.md)
 - [MySQL 8.4 — Administração e diagnóstico](docs/mysql-admin.md)
-- Redis
+- [Redis — Conceitos e comandos](docs/redis.md)
 - Manticore
 
 ### Observabilidade

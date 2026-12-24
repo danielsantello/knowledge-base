@@ -91,6 +91,7 @@ ls -l ./script.sh
 
 - `man ps`, `man free`, `man kill`, `man usermod`, `man hostnamectl`, `man timedatectl`
 - [systemd — manual](https://www.freedesktop.org/software/systemd/man/latest/)
+- [update-alternatives — seleção de executáveis](update-alternatives.md)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>
