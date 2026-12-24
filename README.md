@@ -44,6 +44,7 @@ Este repositório reúne os principais comandos, conceitos e experimentos realiz
 
 - [MySQL - cliente de linha de comando em Docker](docs/mysql.md)
 - [MySQL 8.4 — Administração e diagnóstico](docs/mysql-admin.md)
+- [MySQL 8.4 — Consultas e técnicas SQL](docs/mysql-queries.md)
 - [Redis — Conceitos e comandos](docs/redis.md)
 - Manticore
 

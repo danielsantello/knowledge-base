@@ -4,7 +4,7 @@
 
 <a id="sumário"></a>
 
-Para monitoramento, replicação, backup e metadados, consulte [MySQL 8.4 — Administração e diagnóstico](mysql-admin.md).
+Para monitoramento, replicação, backup e metadados, consulte [MySQL 8.4 — Administração e diagnóstico](mysql-admin.md). Para exemplos de SQL e consultas hierárquicas, consulte [Consultas e técnicas SQL](mysql-queries.md).
 
 ## Sumário
 

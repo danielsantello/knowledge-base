@@ -16,6 +16,7 @@
 - [Serviço, acesso remoto e diretório de dados](#acesso)
 - [Funções SQL úteis](#funções)
 - [Tuning e ferramentas de diagnóstico](#tuning)
+- [Buffer pool e timeouts](#buffer-pool)
 - [Referências](#referências)
 
 <a id="autenticação"></a>
@@ -224,6 +225,40 @@ A visão x$statement_analysis retorna latências numéricas em picossegundos, ad
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>
 
+<a id="buffer-pool"></a>
+
+## Buffer pool e timeouts
+
+Para investigar memória, flushing e espera de locks:
+
+~~~sql
+SHOW GLOBAL VARIABLES LIKE 'innodb_buffer_pool_size';
+SELECT @@GLOBAL.innodb_buffer_pool_size / 1024 / 1024 AS tamanho_mib;
+SELECT 2 * 1024 * 1024 * 1024 AS bytes_em_2_gib;
+SHOW GLOBAL VARIABLES LIKE 'innodb_lru_scan_depth';
+SHOW GLOBAL STATUS LIKE 'Innodb_buffer_pool_pages_flushed';
+SHOW VARIABLES LIKE 'innodb_lock_wait_timeout';
+SHOW VARIABLES LIKE 'innodb_deadlock_detect';
+SHOW VARIABLES LIKE 'max_execution_time';
+~~~
+
+MiB/GiB usam potências de 1024; o parâmetro innodb_buffer_pool_size é em bytes. MySQL 8.4 suporta ajuste dinâmico do buffer pool, sem reinício obrigatório; o novo tamanho pode ser arredondado conforme chunks/instâncias e o redimensionamento pode afetar carga e transações. Dimensione considerando todo o consumo de memória e limites do container, monitore SHOW GLOBAL STATUS LIKE 'Innodb_buffer_pool_resize_status%'; e planeje reversão e persistência da configuração. Não reaproveite tamanhos fixos de outro servidor. innodb_lru_scan_depth influencia o trabalho de flushing: analise I/O e taxa de páginas antes de alterá-lo.
+
+innodb_lock_wait_timeout trata espera por locks de linha do InnoDB (segundos), não a duração máxima de toda consulta. Deadlocks são outra situação: com innodb_deadlock_detect ativo, o InnoDB detecta ciclos e escolhe uma transação vítima. TransactionDeadlockDetectionTimeout, anotada em exemplos antigos, não é uma variável documentada no MySQL 8.4; não assuma que exista.
+
+Para limitar o tempo de execução de SELECT somente leitura no MySQL, quando aplicável, use o hint em milissegundos:
+
+~~~sql
+SELECT /*+ MAX_EXECUTION_TIME(1000) */ table_name
+  FROM information_schema.tables
+ LIMIT 1;
+~~~
+
+O hint não limita genericamente DML, tempo de conexão ou duração de transação. Ajuste conforme SLA e trate erros/cancelamento na aplicação. Consulte [Buffer Pool Resize](https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool-resize.html) e [variáveis InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html).
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
 <a id="referências"></a>
 
 ## Referências
@@ -231,6 +266,8 @@ A visão x$statement_analysis retorna latências numéricas em picossegundos, ad
 - [Manual MySQL 8.4](https://dev.mysql.com/doc/refman/8.4/en/)
 - [mysql_config_editor](https://dev.mysql.com/doc/refman/8.4/en/mysql-config-editor.html)
 - [MySQL em Docker](mysql.md)
+- [Consultas e técnicas SQL](mysql-queries.md)
+- [Diagnóstico de lentidão em aplicações web](linux/performance-troubleshooting.md)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

@@ -25,7 +25,7 @@ whatis ls
 apropos 'search files'
 help cd
 ~~~
-`help` trata comandos internos do Bash; `man` consulta o manual. Diretórios comuns: /etc (configuração), /var/log (logs), /var/lib (estado), /home (usuários), /tmp (temporários), /usr/bin (executáveis), /usr/sbin (administração), /usr/lib (bibliotecas). Em sistemas com usrmerge, /bin e /lib podem ser links.
+`help` trata comandos internos do Bash; `man` consulta o manual. `man -k palavra` busca por palavra-chave, assim como apropos. Use `man 1 passwd` para o comando e `man 5 passwd` para o formato do arquivo. As seções normalmente são: 1 comandos, 2 chamadas de sistema, 3 bibliotecas, 4 dispositivos, 5 formatos e configurações, 6 jogos, 7 convenções e diversos, 8 administração. `ls --help` lista opções; `ls -h` não é ajuda (human-readable). Alguns programas oferecem `info comando` e documentação em /usr/share/doc. Diretórios comuns: /etc (configuração), /var/log (logs), /var/lib (estado), /home (usuários), /tmp (temporários), /usr/bin (executáveis), /usr/sbin (administração), /usr/lib (bibliotecas). Em sistemas com usrmerge, /bin e /lib podem ser links.
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>
@@ -80,6 +80,15 @@ Somente se houver necessidade de privilégios administrativos, um administrador 
 chmod u+x ./script.sh
 ls -l ./script.sh
 ~~~
+Para consultar e mudar o shell de login do usuário atual (sem sudo):
+
+~~~sh
+getent passwd "$USER"
+cat /etc/shells
+chsh -s /bin/bash
+~~~
+Use somente um shell existente e permitido, listado em /etc/shells. A mudança vale para novas sessões; em WSL ou ambientes administrados, confira a política local. Não altere o shell de serviço ou de outros usuários sem necessidade.
+
 `sudo -i` abre shell root: prefira comandos específicos com sudo e encerre a sessão privilegiada quando concluir.
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>

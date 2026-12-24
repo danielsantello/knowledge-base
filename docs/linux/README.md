@@ -7,10 +7,12 @@ Referência prática para Debian, Ubuntu e ambientes Linux/WSL. Verifique a dist
 ## Conteúdo
 
 - [Arquivos, diretórios e discos](files-and-storage.md)
+- [Leitura e comparação de texto](text-tools.md)
 - [APT e gerenciamento de pacotes](apt.md)
 - [Sistema, usuários e processos](system.md)
 - [Rede, IP e DNS](network.md)
 - [Serviços e logs](services-and-logs.md)
+- [Diagnóstico de lentidão em aplicações web](performance-troubleshooting.md)
 - [Cron — agendamento de tarefas](cron.md)
 - [sed — substituição de texto](sed.md)
 - [update-alternatives — seleção de executáveis](update-alternatives.md)

@@ -20,7 +20,12 @@
 
 ~~~sh
 pwd
+cd
+cd ..
+cd -
+cd "$HOME"
 ls -lah
+ls -F
 ls -ltr
 ls -R ./src
 ls -- *.sh
@@ -29,7 +34,7 @@ ls -- [os]*.sh
 ls -- [!os]*.sh
 ls -- [A-Z]*.sh
 ~~~
-`-l` detalha; `-a` inclui arquivos ocultos; `-h` mostra unidades legíveis; `-r` inverte a ordenação; `-R` percorre subdiretórios. Os padrões são expandidos pelo shell e distinguem maiúsculas/minúsculas conforme o ambiente. `?` corresponde a um caractere. Para visualizar uma árvore, consulte [tree](../tree.md).
+`pwd` mostra o diretório atual. `cd` sem argumento vai para HOME; `cd ..` sobe um nível e `cd -` volta ao diretório anterior. `-F` acrescenta indicadores de tipo aos nomes, como / para diretórios. `-l` detalha; `-a` inclui arquivos ocultos; `-h` mostra unidades legíveis; `-r` inverte a ordenação; `-R` percorre subdiretórios. Os padrões são expandidos pelo shell e distinguem maiúsculas/minúsculas conforme o ambiente. `?` corresponde a um caractere. Para visualizar uma árvore, consulte [tree](../tree.md). Para inspecionar as expansões de padrões antes de executar outro comando, use `echo *.sh` ou `printf '%s\\n' *.sh`; se nenhum arquivo corresponder, no Bash padrão o padrão permanece literal. `echo "$HOME"` exibe a expansão da variável HOME.
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>
@@ -52,7 +57,10 @@ O primeiro comando conta somente arquivos regulares naquele nível (sem depender
 sudo apt install plocate
 sudo updatedb
 locate libcurl.so.4
+file arquivo.txt
+file -b arquivo.txt
 ~~~
+O índice do locate é atualizado periodicamente: arquivos recém-criados podem não aparecer. `file` identifica o tipo de conteúdo a partir de características do arquivo, não apenas da extensão; `-b` omite o nome.
 Para comandos do shell, `command -v` também encontra built-ins; `which` normalmente procura executáveis no PATH.
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
@@ -63,13 +71,15 @@ Para comandos do shell, `command -v` também encontra built-ins; `which` normalm
 ## Copiando, movendo e removendo
 
 ~~~sh
+cp -i arquivo1.txt arquivo2.txt
+cp -iv arquivo1.txt arquivo2.txt destino/
 cp -ip arquivo.txt destino/
 cp -a origem/ destino/
 mv -i arquivo.txt novo-nome.txt
 rm -i arquivo.txt
 rm -ri diretorio-de-teste/
 ~~~
-`cp -p` preserva metadados possíveis; `-r` copia recursivamente, `-a` preserva links e atributos conforme permissões e filesystem. `-i` pede confirmação; `-v` exibe operações. Evite `-f` e remoções recursivas forçadas como rotina. Confira o caminho e os dados antes de qualquer exclusão; a remoção com `rm` não envia para a lixeira.
+Com dois arquivos, cp copia o conteúdo da origem sobre o destino (se permitido); ao copiar várias origens, o último argumento deve ser um diretório existente. `cp -p` preserva metadados possíveis; `-r` copia recursivamente, `-a` preserva links e atributos conforme permissões e filesystem. `-i` pede confirmação; `-v` exibe operações. Evite `-f` e remoções recursivas forçadas como rotina. Confira o caminho e os dados antes de qualquer exclusão; a remoção com `rm` não envia para a lixeira.
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>
@@ -127,6 +137,9 @@ Alternativa: `dos2unix meu_script.sh`, após instalar o pacote dos2unix. Padroni
 <a id="referências"></a>
 
 ## Referências
+
+- [Leitura e comparação de texto](text-tools.md)
+- `man file`, `man locate`, `man cp`
 
 - `man ls`, `man cp`, `man find`, `man du`, `man df`, `man lsblk`
 - [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html)
