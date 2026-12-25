@@ -1,4 +1,4 @@
-# Linux — Leitura e comparação de texto
+# Linux - Leitura e comparação de texto
 
 [Base de Conhecimento](../../README.md) › [Linux](README.md)
 
@@ -6,17 +6,17 @@
 
 ## Sumário
 
-- [cat — exibir e concatenar arquivos](#cat)
-- [head e tail — início e fim](#head-tail)
-- [less — visualizar por páginas](#less)
-- [grep — localizar linhas por conteúdo](#grep)
-- [diff — comparar arquivos](#diff)
-- [sort — ordenar linhas](#sort)
+- [cat - exibir e concatenar arquivos](#cat)
+- [head e tail - início e fim](#head-tail)
+- [less - visualizar por páginas](#less)
+- [grep - localizar linhas por conteúdo](#grep)
+- [diff - comparar arquivos](#diff)
+- [sort - ordenar linhas](#sort)
 - [Referências](#referências)
 
 <a id="cat"></a>
 
-## cat — exibir e concatenar arquivos
+## cat - exibir e concatenar arquivos
 
 ~~~sh
 cat arquivo.txt
@@ -30,7 +30,7 @@ cat escreve o conteúdo na saída padrão. Com vários arquivos, concatena na or
 
 <a id="head-tail"></a>
 
-## head e tail — início e fim
+## head e tail - início e fim
 
 ~~~sh
 head arquivo.txt
@@ -47,7 +47,7 @@ Por padrão, head e tail exibem dez linhas. tail -n +10000 começa na linha 1000
 
 <a id="less"></a>
 
-## less — visualizar por páginas
+## less - visualizar por páginas
 
 ~~~sh
 less arquivo.txt
@@ -70,7 +70,7 @@ more é uma alternativa quando less não está instalado.
 
 <a id="grep"></a>
 
-## grep — localizar linhas por conteúdo
+## grep - localizar linhas por conteúdo
 
 ~~~sh
 grep -n 'texto' arquivo.txt
@@ -87,7 +87,7 @@ grep -R -n --include='*.txt' 'texto' ./docs
 
 <a id="diff"></a>
 
-## diff — comparar arquivos
+## diff - comparar arquivos
 
 ~~~sh
 diff arquivo1.txt arquivo2.txt
@@ -101,7 +101,7 @@ diff -ru pasta1/ pasta2/
 
 <a id="sort"></a>
 
-## sort — ordenar linhas
+## sort - ordenar linhas
 
 ~~~sh
 printf '%s\n' 10 2 1 | sort
@@ -124,7 +124,7 @@ A ordenação padrão é textual e depende da localidade (locale). -n compara va
 - [GNU grep](https://www.gnu.org/software/grep/manual/grep.html)
 - [GNU Diffutils](https://www.gnu.org/software/diffutils/manual/diffutils.html)
 - `man less`, `man head`, `man tail`, `man grep`, `man diff`
-- [sed — substituição de texto](sed.md)
+- [sed - substituição de texto](sed.md)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

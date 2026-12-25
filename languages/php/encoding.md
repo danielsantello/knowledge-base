@@ -1,4 +1,4 @@
-# PHP — Conversão de codificação
+# PHP - Conversão de codificação
 
 [Base de Conhecimento](../../README.md) › [PHP](php.md)
 
@@ -49,7 +49,7 @@ mb_convert_encoding usa a extensão mbstring e recebe destino antes de origem; i
 
 - [mb_convert_encoding](https://www.php.net/manual/pt_BR/function.mb-convert-encoding.php)
 - [iconv](https://www.php.net/manual/pt_BR/function.iconv.php)
-- [utf8_encode — descontinuação](https://www.php.net/manual/en/function.utf8-encode.php)
+- [utf8_encode - descontinuação](https://www.php.net/manual/en/function.utf8-encode.php)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

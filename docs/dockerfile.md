@@ -1,6 +1,6 @@
 # Dockerfile
 
-Para entender o funcionamento das imagens, containers e recursos do Docker, consulte [Docker — Conceitos e arquitetura](docker-concepts.md).
+Para entender o funcionamento das imagens, containers e recursos do Docker, consulte [Docker - Conceitos e arquitetura](docker-concepts.md).
 
 ## Sumário
 
@@ -559,10 +559,10 @@ A porta 9000 não precisa ser publicada no host. O exemplo utiliza a rede padrã
 
 Referências:
 
-- [Docker — Multi-stage builds](https://docs.docker.com/build/building/multi-stage/)
-- [Laravel — Deployment](https://laravel.com/docs/12.x/deployment)
-- [Nginx — FastCGI module](https://nginx.org/en/docs/http/ngx_http_fastcgi_module.html)
-- [Docker Compose — Exemplos práticos](docker-compose-examples.md)
+- [Docker - Multi-stage builds](https://docs.docker.com/build/building/multi-stage/)
+- [Laravel - Deployment](https://laravel.com/docs/12.x/deployment)
+- [Nginx - FastCGI module](https://nginx.org/en/docs/http/ngx_http_fastcgi_module.html)
+- [Docker Compose - Exemplos práticos](docker-compose-examples.md)
 
 ### Node
 #### Passo 1 - Criar o projeto
@@ -666,7 +666,7 @@ Resultado esperado:
 
 O mapeamento publica apenas no loopback. A aplicação escuta em `0.0.0.0` dentro do container para permitir a conexão. O exemplo é didático; para uma aplicação real, utilize versões controladas e monitore vulnerabilidades.
 
-Referências: [npm ci](https://docs.npmjs.com/cli/npm-ci/) e [Docker — Node.js](https://docs.docker.com/guides/nodejs/).
+Referências: [npm ci](https://docs.npmjs.com/cli/npm-ci/) e [Docker - Node.js](https://docs.docker.com/guides/nodejs/).
 
 ## Resumo dos principais comandos
 ```sh

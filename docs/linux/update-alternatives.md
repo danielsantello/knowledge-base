@@ -1,4 +1,4 @@
-# Linux — update-alternatives
+# Linux - update-alternatives
 
 [Base de Conhecimento](../../README.md) › [Linux](README.md)
 
@@ -65,7 +65,7 @@ sudo update-alternatives --remove java /opt/jdk-a/bin/java
 ## Referências
 
 - `man update-alternatives`
-- [Debian — update-alternatives](https://manpages.debian.org/bookworm/dpkg/update-alternatives.1.en.html)
+- [Debian - update-alternatives](https://manpages.debian.org/bookworm/dpkg/update-alternatives.1.en.html)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

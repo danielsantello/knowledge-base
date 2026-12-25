@@ -1,4 +1,4 @@
-# Git — Autenticação SSH no GitHub
+# Git - Autenticação SSH no GitHub
 
 [Base de Conhecimento](../../README.md) / [Git](README.md)
 
@@ -11,7 +11,7 @@
 <a id="chave"></a>
 ## Preparando a chave SSH no Linux ou WSL
 
-Consulte [SSH — Autenticação por Chaves](../ssh-keys.md) para entender o par de chaves. Verifique primeiro as chaves existentes:
+Consulte [SSH - Autenticação por Chaves](../ssh-keys.md) para entender o par de chaves. Verifique primeiro as chaves existentes:
 
 ```sh
 ls -al ~/.ssh

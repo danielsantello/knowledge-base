@@ -1,4 +1,4 @@
-# Linux — sed: substituição de texto
+# Linux - sed: substituição de texto
 
 [Base de Conhecimento](../../README.md) › [Linux](README.md)
 
@@ -85,7 +85,7 @@ Revise o diff antes de aplicar alterações, especialmente em configuração de 
 ## Referências
 
 - [Expressões regulares](../regex.md)
-- [GNU sed — manual](https://www.gnu.org/software/sed/manual/sed.html)
+- [GNU sed - manual](https://www.gnu.org/software/sed/manual/sed.html)
 - `man sed`
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>

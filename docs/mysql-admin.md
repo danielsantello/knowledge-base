@@ -1,4 +1,4 @@
-# MySQL 8.4 — Administração e diagnóstico
+# MySQL 8.4 - Administração e diagnóstico
 
 [Base de Conhecimento](../README.md) › Bancos de Dados › [MySQL em Docker](mysql.md)
 
@@ -31,7 +31,7 @@ mysql_config_editor print --all
 mysql --login-path=local-admin
 mysql_config_editor remove --login-path=local-admin
 ~~~
-A última linha remove o perfil; execute apenas quando desejar removê-lo. O arquivo .mylogin.cnf armazena informações ofuscadas, não é um cofre criptográfico robusto; proteja-o e não o versione. Para execução dentro de containers, consulte [MySQL — cliente em Docker](mysql.md).
+A última linha remove o perfil; execute apenas quando desejar removê-lo. O arquivo .mylogin.cnf armazena informações ofuscadas, não é um cofre criptográfico robusto; proteja-o e não o versione. Para execução dentro de containers, consulte [MySQL - cliente em Docker](mysql.md).
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>
@@ -220,7 +220,7 @@ SELECT query, exec_count, total_latency AS total_ps, avg_latency AS media_ps
  LIMIT 10;
 ~~~
 
-A visão x$statement_analysis retorna latências numéricas em picossegundos, adequadas para ordenação. A visão sys depende da instrumentação e permissões do Performance Schema. Os contadores acumulados devem ser avaliados ao longo do tempo e no contexto da carga. Verifique memória efetivamente disponível ao processo/container, I/O, concorrência, planos e índices. Não aplique recomendações automáticas sem testar e medir; alterações que melhorem um indicador isolado podem piorar o sistema. Consulte [MySQL 8.4 — sys Schema](https://dev.mysql.com/doc/refman/8.4/en/sys-schema.html).
+A visão x$statement_analysis retorna latências numéricas em picossegundos, adequadas para ordenação. A visão sys depende da instrumentação e permissões do Performance Schema. Os contadores acumulados devem ser avaliados ao longo do tempo e no contexto da carga. Verifique memória efetivamente disponível ao processo/container, I/O, concorrência, planos e índices. Não aplique recomendações automáticas sem testar e medir; alterações que melhorem um indicador isolado podem piorar o sistema. Consulte [MySQL 8.4 - sys Schema](https://dev.mysql.com/doc/refman/8.4/en/sys-schema.html).
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

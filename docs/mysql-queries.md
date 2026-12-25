@@ -1,4 +1,4 @@
-# MySQL 8.4 — Consultas e técnicas SQL
+# MySQL 8.4 - Consultas e técnicas SQL
 
 [Base de Conhecimento](../README.md) › Bancos de Dados
 
@@ -6,16 +6,16 @@
 
 ## Sumário
 
-- [GROUP_CONCAT — agregar valores em uma string](#group-concat)
+- [GROUP_CONCAT - agregar valores em uma string](#group-concat)
 - [Comparar duas tabelas](#comparação)
 - [INSERT IGNORE e INSERT ... SELECT](#insert-ignore)
 - [Hierarquia com WITH RECURSIVE (alternativa a CONNECT BY PRIOR)](#hierarquia)
-- [FULLTEXT — busca textual nativa](#fulltext)
+- [FULLTEXT - busca textual nativa](#fulltext)
 - [Referências](#referências)
 
 <a id="group-concat"></a>
 
-## GROUP_CONCAT — agregar valores em uma string
+## GROUP_CONCAT - agregar valores em uma string
 
 ~~~sql
 WITH itens AS (
@@ -154,7 +154,7 @@ Em tabela persistente, use PRIMARY KEY(id), índice em parent_id e foreign key q
 
 <a id="fulltext"></a>
 
-## FULLTEXT — busca textual nativa
+## FULLTEXT - busca textual nativa
 
 Em MySQL 8.4, índices FULLTEXT podem ser usados em colunas textuais de tabelas InnoDB e MyISAM. Para um laboratório isolado MySQL, crie uma tabela fictícia nova em schema de testes (não execute sobre tabela existente):
 
@@ -185,11 +185,11 @@ MATCH/AGAINST procura termos indexados (o + exige a ocorrência no modo booleano
 
 ## Referências
 
-- [MySQL — aggregate functions](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html)
-- [MySQL — INSERT](https://dev.mysql.com/doc/refman/8.4/en/insert.html)
-- [MySQL — WITH / CTEs](https://dev.mysql.com/doc/refman/8.4/en/with.html)
-- [MySQL — administração e diagnóstico](mysql-admin.md)
-- [MySQL — cliente de linha de comando](mysql.md)
+- [MySQL - aggregate functions](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html)
+- [MySQL - INSERT](https://dev.mysql.com/doc/refman/8.4/en/insert.html)
+- [MySQL - WITH / CTEs](https://dev.mysql.com/doc/refman/8.4/en/with.html)
+- [MySQL - administração e diagnóstico](mysql-admin.md)
+- [MySQL - cliente de linha de comando](mysql.md)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

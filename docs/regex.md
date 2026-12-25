@@ -1,4 +1,4 @@
-# Expressões regulares — fundamentos
+# Expressões regulares - fundamentos
 
 [Base de Conhecimento](../README.md) › Desenvolvimento
 
@@ -62,10 +62,10 @@ Em editores que usam $1, $2, $3 na substituição, use $3/$2/$1 para mudar 2020-
 
 ## Referências
 
-- [GNU sed — expressões regulares](https://www.gnu.org/software/sed/manual/html_node/sed-regular-expressions.html)
-- [sed — exemplos no Linux](linux/sed.md)
-- [PHP — PCRE](https://www.php.net/manual/en/book.pcre.php)
-- [Go — regexp](https://pkg.go.dev/regexp)
+- [GNU sed - expressões regulares](https://www.gnu.org/software/sed/manual/html_node/sed-regular-expressions.html)
+- [sed - exemplos no Linux](linux/sed.md)
+- [PHP - PCRE](https://www.php.net/manual/en/book.pcre.php)
+- [Go - regexp](https://pkg.go.dev/regexp)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

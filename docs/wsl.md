@@ -130,5 +130,5 @@ wsl --unregister Ubuntu
 ## Referências
 
 - [Configurações avançadas do WSL (.wslconfig)](https://learn.microsoft.com/pt-br/windows/wsl/wsl-config#configuration-setting-for-wslconfig)
-- [WSL2 + Docker — material de estudo](https://github.com/codeedu/wsl2-docker-quickstart)
-- [VS Code — Desenvolvimento remoto](vscode.md)
+- [WSL2 + Docker - material de estudo](https://github.com/codeedu/wsl2-docker-quickstart)
+- [VS Code - Desenvolvimento remoto](vscode.md)

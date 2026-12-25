@@ -7,7 +7,7 @@
 ## Sumário
 
 - [Variáveis do shell e do ambiente](#ambiente)
-- [PATH — localização de executáveis](#path)
+- [PATH - localização de executáveis](#path)
 - [Entrada, saída e redirecionamento](#redirecionamento)
 - [Carregar variáveis de um arquivo](#variáveis)
 - [Limitar o ambiente a uma execução](#subshell)
@@ -33,7 +33,7 @@ Uma variável do shell existe naquele shell. export marca a variável para ser h
 
 <a id="path"></a>
 
-## PATH — localização de executáveis
+## PATH - localização de executáveis
 
 ~~~sh
 printf '%s\n' "$PATH"

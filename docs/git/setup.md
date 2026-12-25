@@ -1,4 +1,4 @@
-# Git — Instalação e configuração inicial
+# Git - Instalação e configuração inicial
 
 <a href="/README.md">Base de Conhecimento</a> › Desenvolvimento › <a href="README.md">Git</a> › Configuração inicial
 
@@ -153,7 +153,7 @@ O `git add .` adiciona arquivos novos e alterações não ignoradas; portanto, c
 
 Veja também [Revisão e publicação de commits](commit-workflow.md).
 
-- [Git — First-Time Git Setup](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup)
+- [Git - First-Time Git Setup](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup)
 - [git config](https://git-scm.com/docs/git-config)
 - [git init](https://git-scm.com/docs/git-init)
 

@@ -1,4 +1,4 @@
-# Linux — SFTP com OpenSSH
+# Linux - SFTP com OpenSSH
 
 [Base de Conhecimento](../../README.md) › [Linux](README.md)
 
@@ -7,7 +7,7 @@
 ## Sumário
 
 - [Conexão e transferência](#cliente)
-- [Conta restrita a SFTP — exemplo Debian/Ubuntu](#restrito)
+- [Conta restrita a SFTP - exemplo Debian/Ubuntu](#restrito)
 - [Validar antes de aplicar](#validação)
 - [Referências](#referências)
 
@@ -43,7 +43,7 @@ pwd/ls atuam no servidor e lpwd/lls na máquina cliente.
 
 <a id="restrito"></a>
 
-## Conta restrita a SFTP — exemplo Debian/Ubuntu
+## Conta restrita a SFTP - exemplo Debian/Ubuntu
 
 Em uma VM de teste com OpenSSH, crie um grupo e uma conta de transferência limitada. O usuário não precisa de sudo.
 
@@ -94,9 +94,9 @@ Mantenha uma sessão administrativa aberta e acesso de recuperação. O nome da 
 
 ## Referências
 
-- [OpenSSH — sshd_config](https://man.openbsd.org/sshd_config)
-- [OpenSSH — sftp](https://man.openbsd.org/sftp)
-- [SSH — autenticação por chaves](../ssh-keys.md)
+- [OpenSSH - sshd_config](https://man.openbsd.org/sshd_config)
+- [OpenSSH - sftp](https://man.openbsd.org/sftp)
+- [SSH - autenticação por chaves](../ssh-keys.md)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

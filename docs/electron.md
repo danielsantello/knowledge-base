@@ -1,4 +1,4 @@
-# Electron — Aplicações desktop e empacotamento
+# Electron - Aplicações desktop e empacotamento
 
 [Base de Conhecimento](../README.md) › Desenvolvimento
 
@@ -55,9 +55,9 @@ Mantenha Electron e dependências atualizados. Isole contextos, mantenha nodeInt
 
 ## Referências
 
-- [Electron — documentação](https://www.electronjs.org/docs/latest/)
+- [Electron - documentação](https://www.electronjs.org/docs/latest/)
 - [Electron Forge](https://www.electronforge.io/)
-- [Electron — recomendações de segurança](https://www.electronjs.org/docs/latest/tutorial/security)
+- [Electron - recomendações de segurança](https://www.electronjs.org/docs/latest/tutorial/security)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

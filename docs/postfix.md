@@ -1,4 +1,4 @@
-# Postfix — Diagnóstico de e-mail e filas
+# Postfix - Diagnóstico de e-mail e filas
 
 [Base de Conhecimento](../README.md) › Infraestrutura
 
@@ -67,10 +67,10 @@ O local de logs depende do sistema e da configuração de syslog/journald. pflog
 
 ## Referências
 
-- [Postfix — postqueue](https://www.postfix.org/postqueue.1.html)
-- [Postfix — qshape](https://www.postfix.org/qshape.1.html)
-- [Postfix — postconf](https://www.postfix.org/postconf.5.html)
-- [Linux — serviços e logs](linux/services-and-logs.md)
+- [Postfix - postqueue](https://www.postfix.org/postqueue.1.html)
+- [Postfix - qshape](https://www.postfix.org/qshape.1.html)
+- [Postfix - postconf](https://www.postfix.org/postconf.5.html)
+- [Linux - serviços e logs](linux/services-and-logs.md)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

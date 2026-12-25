@@ -1,4 +1,4 @@
-# Apache e Nginx — Administração de servidores web
+# Apache e Nginx - Administração de servidores web
 
 [Base de Conhecimento](../README.md) › Infraestrutura
 
@@ -127,12 +127,12 @@ ServerTokens e ServerSignature reduzem informações expostas, não corrigem vul
 
 ## Referências
 
-- [Apache — apachectl](https://httpd.apache.org/docs/2.4/programs/apachectl.html)
-- [Apache — mod_deflate](https://httpd.apache.org/docs/2.4/mod/mod_deflate.html)
-- [Apache — mod_expires](https://httpd.apache.org/docs/2.4/mod/mod_expires.html)
-- [Nginx — controle de processos](https://nginx.org/en/docs/control.html)
+- [Apache - apachectl](https://httpd.apache.org/docs/2.4/programs/apachectl.html)
+- [Apache - mod_deflate](https://httpd.apache.org/docs/2.4/mod/mod_deflate.html)
+- [Apache - mod_expires](https://httpd.apache.org/docs/2.4/mod/mod_expires.html)
+- [Nginx - controle de processos](https://nginx.org/en/docs/control.html)
 - [Certbot](certbot.md)
-- [OpenSSL — TLS e certificados](openssl.md)
+- [OpenSSL - TLS e certificados](openssl.md)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

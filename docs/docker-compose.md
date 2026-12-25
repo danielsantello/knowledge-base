@@ -1,6 +1,6 @@
 # Docker Compose
 
-Para entender o funcionamento das imagens, containers e recursos do Docker, consulte [Docker — Conceitos e arquitetura](docker-concepts.md).
+Para entender o funcionamento das imagens, containers e recursos do Docker, consulte [Docker - Conceitos e arquitetura](docker-concepts.md).
 
 ## Sumário
 

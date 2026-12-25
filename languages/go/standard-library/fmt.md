@@ -238,8 +238,8 @@ fmt.Scan(&nome)
 
 Também existem:
 
-- `fmt.Scanln()` — lê valores até o fim da linha.
-- `fmt.Scanf()` — lê valores utilizando uma string de formatação.
+- `fmt.Scanln()` - lê valores até o fim da linha.
+- `fmt.Scanf()` - lê valores utilizando uma string de formatação.
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

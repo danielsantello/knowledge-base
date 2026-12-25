@@ -1,4 +1,4 @@
-# ngrok — Teste local de webhooks
+# ngrok - Teste local de webhooks
 
 [Base de Conhecimento](../README.md) › Desenvolvimento
 
@@ -56,7 +56,7 @@ O túnel pode tornar qualquer rota daquela porta acessível publicamente. Restri
 
 ## Referências
 
-- [ngrok — Test Webhooks Locally](https://ngrok.com/docs/share-localhost/webhooks)
+- [ngrok - Test Webhooks Locally](https://ngrok.com/docs/share-localhost/webhooks)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

@@ -1,4 +1,4 @@
-# Sphinx Search — Conceitos e consultas
+# Sphinx Search - Conceitos e consultas
 
 [Base de Conhecimento](../README.md) › Bancos de Dados
 
@@ -71,7 +71,7 @@ A anotação original utilizava Sphinx 3.3.1. Não replique a instalação manua
 
 ## SphinxQL x MySQL FULLTEXT
 
-No MySQL, a pesquisa textual utiliza um índice FULLTEXT e MATCH(colunas) AGAINST(expressão IN BOOLEAN MODE). No Sphinx, a pesquisa é feita no índice do mecanismo com MATCH(expressão). Um cliente MySQL conectado a searchd não transforma as duas linguagens em equivalentes. O hint MAX_EXECUTION_TIME do MySQL não deve ser transferido para SphinxQL presumindo suporte. Veja [MySQL — FULLTEXT](mysql-queries.md#fulltext). Compare qualidade de busca, latência, consistência, custo operacional e recursos da versão escolhida.
+No MySQL, a pesquisa textual utiliza um índice FULLTEXT e MATCH(colunas) AGAINST(expressão IN BOOLEAN MODE). No Sphinx, a pesquisa é feita no índice do mecanismo com MATCH(expressão). Um cliente MySQL conectado a searchd não transforma as duas linguagens em equivalentes. O hint MAX_EXECUTION_TIME do MySQL não deve ser transferido para SphinxQL presumindo suporte. Veja [MySQL - FULLTEXT](mysql-queries.md#fulltext). Compare qualidade de busca, latência, consistência, custo operacional e recursos da versão escolhida.
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>
@@ -80,11 +80,11 @@ No MySQL, a pesquisa textual utiliza um índice FULLTEXT e MATCH(colunas) AGAINS
 
 ## Referências
 
-- [Sphinx — documentação](https://sphinxsearch.com/docs/)
-- [SphinxQL — SHOW META](https://sphinxsearch.com/docs/latest/sphinxql-show-meta.html)
-- [Manticore Search — manual](https://manual.manticoresearch.com/)
-- [MySQL — busca textual booleana](https://dev.mysql.com/doc/refman/8.4/en/fulltext-boolean.html)
-- [Linux — serviços e logs](linux/services-and-logs.md)
+- [Sphinx - documentação](https://sphinxsearch.com/docs/)
+- [SphinxQL - SHOW META](https://sphinxsearch.com/docs/latest/sphinxql-show-meta.html)
+- [Manticore Search - manual](https://manual.manticoresearch.com/)
+- [MySQL - busca textual booleana](https://dev.mysql.com/doc/refman/8.4/en/fulltext-boolean.html)
+- [Linux - serviços e logs](linux/services-and-logs.md)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

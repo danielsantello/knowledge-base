@@ -1,4 +1,4 @@
-# REST — Representational State Transfer
+# REST - Representational State Transfer
 
 <a href="/README.md">Base de Conhecimento</a> › Arquitetura › REST
 
@@ -62,7 +62,7 @@ O Richardson Maturity Model, proposto por Leonard Richardson, oferece uma forma 
 | 2 | Semântica HTTP | `GET /products/1`, `POST /products`. |
 | 3 | Controles de hipermídia (HATEOAS) | A resposta informa os próximos relacionamentos e ações disponíveis. |
 
-### Nível 0 — The Swamp of POX
+### Nível 0 - The Swamp of POX
 
 Um endpoint recebe diferentes operações. O HTTP é utilizado sobretudo como canal de transporte; as operações são descritas no corpo da requisição. POX significa Plain Old XML, embora o mesmo estilo também possa usar JSON.
 
@@ -73,7 +73,7 @@ Content-Type: application/json
 {"action": "getProduct", "id": 1}
 ```
 
-### Nível 1 — Recursos
+### Nível 1 - Recursos
 
 Diferentes recursos passam a ter URIs próprias. As operações ainda podem ser enviadas pelo corpo, sem explorar plenamente os métodos HTTP.
 
@@ -84,7 +84,7 @@ Content-Type: application/json
 {"action": "get"}
 ```
 
-### Nível 2 — Métodos e códigos HTTP
+### Nível 2 - Métodos e códigos HTTP
 
 O método expressa a intenção da requisição; a URI identifica o recurso e o código de resposta informa o resultado.
 
@@ -98,7 +98,7 @@ O método expressa a intenção da requisição; a URI identifica o recurso e o 
 
 Observe que POST também pode representar outras operações de processamento, não apenas inserção. PUT possui semântica idempotente; não é sinônimo de alteração parcial.
 
-### Nível 3 — HATEOAS
+### Nível 3 - HATEOAS
 
 **HATEOAS** significa Hypermedia as the Engine of Application State. A representação apresenta controles de hipermídia que permitem ao cliente descobrir caminhos e operações disponíveis conforme o estado atual do recurso.
 
@@ -210,7 +210,7 @@ A negociação de conteúdo permite selecionar a representação mais adequada c
 | Accept | Indica os tipos de representação desejados na resposta. |
 | Content-Type | Identifica o formato do conteúdo efetivamente enviado na mensagem. |
 
-### Accept — representação desejada
+### Accept - representação desejada
 
 ```http
 GET /api/products/1 HTTP/1.1
@@ -235,7 +235,7 @@ HTTP/1.1 406 Not Acceptable
 
 O HTTP também permite ao servidor ignorar a preferência e retornar outra representação; a política deve estar clara no contrato da API.
 
-### Content-Type — representação enviada
+### Content-Type - representação enviada
 
 ```http
 POST /api/products HTTP/1.1
@@ -282,14 +282,14 @@ Substitua `api.example.com` pelo endereço de uma API de teste. Os exemplos não
 
 ## Referências
 
-- [Full Cycle — exemplo didático de ferramentas de API](https://github.com/codeedu/api-tools-skeleton)
+- [Full Cycle - exemplo didático de ferramentas de API](https://github.com/codeedu/api-tools-skeleton)
 
-- [Roy Fielding — tese de doutorado, capítulo 5: REST](https://www-dev.ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm).
-- [Martin Fowler — Richardson Maturity Model](https://martinfowler.com/articles/richardsonMaturityModel.html).
-- [RFC 9110 — HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html).
-- [HAL — Internet-Draft](https://datatracker.ietf.org/doc/html/draft-kelly-json-hal).
-- [Collection+JSON — especificação](https://github.com/collection-json/spec).
-- [Siren — especificação](https://github.com/kevinswiber/siren).
+- [Roy Fielding - tese de doutorado, capítulo 5: REST](https://www-dev.ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm).
+- [Martin Fowler - Richardson Maturity Model](https://martinfowler.com/articles/richardsonMaturityModel.html).
+- [RFC 9110 - HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html).
+- [HAL - Internet-Draft](https://datatracker.ietf.org/doc/html/draft-kelly-json-hal).
+- [Collection+JSON - especificação](https://github.com/collection-json/spec).
+- [Siren - especificação](https://github.com/kevinswiber/siren).
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

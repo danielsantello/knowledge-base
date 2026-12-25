@@ -1,4 +1,4 @@
-# Git — Remotos, tags e repositórios bare
+# Git - Remotos, tags e repositórios bare
 
 [Base de Conhecimento](../../README.md) › [Git](README.md)
 

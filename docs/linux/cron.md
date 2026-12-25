@@ -1,4 +1,4 @@
-# Linux — Cron e agendamento
+# Linux - Cron e agendamento
 
 [Base de Conhecimento](../../README.md) › [Linux](README.md)
 
@@ -77,7 +77,7 @@ Registre horários em timezone conhecido, verifique `timedatectl` e considere mu
 
 ## Referências
 
-- [crontab(5) — Debian](https://manpages.debian.org/bookworm/cron/crontab.5.en.html)
+- [crontab(5) - Debian](https://manpages.debian.org/bookworm/cron/crontab.5.en.html)
 - `man crontab`, `man flock`
 - [Serviços e logs](services-and-logs.md)
 

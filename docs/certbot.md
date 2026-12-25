@@ -1,4 +1,4 @@
-# Certbot — Certificados TLS com Let's Encrypt
+# Certbot - Certificados TLS com Let's Encrypt
 
 [Base de Conhecimento](../README.md) › Infraestrutura
 
@@ -85,10 +85,10 @@ O comando de revogação não é rotina de renovação. Antes de remover uma lin
 
 ## Referências
 
-- [Certbot — User Guide](https://eff-certbot.readthedocs.io/en/latest/using.html)
-- [Let's Encrypt — Challenge Types](https://letsencrypt.org/docs/challenge-types/)
+- [Certbot - User Guide](https://eff-certbot.readthedocs.io/en/latest/using.html)
+- [Let's Encrypt - Challenge Types](https://letsencrypt.org/docs/challenge-types/)
 - [Apache e Nginx](web-servers.md)
-- [OpenSSL — inspeção e certificados de laboratório](openssl.md)
+- [OpenSSL - inspeção e certificados de laboratório](openssl.md)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

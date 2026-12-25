@@ -1,18 +1,18 @@
-# Docker Compose — Exemplos práticos
+# Docker Compose - Exemplos práticos
 
 [Base de Conhecimento](../README.md) / [Docker Compose](docker-compose.md)
 
 <a id="sumário"></a>
 ## Sumário
 
-- [Laravel e Nginx — imagens disponíveis](#imagens)
-- [Laravel e Nginx — construção local](#build)
-- [Node.js e MySQL — healthcheck](#node-mysql)
-- [WordPress e MySQL — volumes](#wordpress)
+- [Laravel e Nginx - imagens disponíveis](#imagens)
+- [Laravel e Nginx - construção local](#build)
+- [Node.js e MySQL - healthcheck](#node-mysql)
+- [WordPress e MySQL - volumes](#wordpress)
 - [Referências e materiais de estudo](#referencias)
 
 <a id="imagens"></a>
-## Laravel e Nginx — imagens disponíveis
+## Laravel e Nginx - imagens disponíveis
 
 O Compose atual dispensa a propriedade `version`. Os serviços se comunicam pelo nome na rede do projeto. Neste exemplo, as imagens precisam existir localmente ou em um registry acessível e ser compatíveis entre si. O Nginx deve estar configurado para encaminhar HTTP para `http://laravel:8000` se o backend executar `php artisan serve`; para PHP-FPM, utilize FastCGI e o layout de arquivos apropriado.
 
@@ -45,7 +45,7 @@ docker compose ps
 <div align="center">· · ·</div>
 
 <a id="build"></a>
-## Laravel e Nginx — construção local
+## Laravel e Nginx - construção local
 
 Quando os Dockerfiles estão no projeto, declare `build` para construir a imagem a partir do respectivo contexto:
 
@@ -79,7 +79,7 @@ O mesmo arquivo pode ser utilizado para desenvolver localmente, mas não incorpo
 <div align="center">· · ·</div>
 
 <a id="node-mysql"></a>
-## Node.js e MySQL — healthcheck
+## Node.js e MySQL - healthcheck
 
 O exemplo pressupõe um diretório `node` contendo um Dockerfile de aplicação Node.js mantido, configurado para iniciar um servidor em `0.0.0.0:3000` e utilizar as variáveis indicadas. Utilize `.env` local, fora do Git, para preencher `MYSQL_ROOT_PASSWORD` e `MYSQL_PASSWORD` com valores diferentes e fortes.
 
@@ -132,7 +132,7 @@ Os exemplos antigos usavam mysql:5.7 e scripts de espera como dockerize; MySQL 8
 <div align="center">· · ·</div>
 
 <a id="wordpress"></a>
-## WordPress e MySQL — volumes
+## WordPress e MySQL - volumes
 
 Exemplo local com armazenamento persistente e variáveis de ambiente. Use credenciais distintas para root e WordPress, mantendo o arquivo `.env` fora do Git.
 
@@ -193,11 +193,11 @@ Acesse `http://127.0.0.1:8080`. A tag `latest` serve apenas como exemplo local; 
 <a id="referencias"></a>
 ## Referências e materiais de estudo
 
-- [Compose Specification — version e name](https://docs.docker.com/reference/compose-file/version-and-name/)
-- [Full Cycle — exemplos de Docker (material de estudo)](https://github.com/devfullcycle/fc-devops-docker)
+- [Compose Specification - version e name](https://docs.docker.com/reference/compose-file/version-and-name/)
+- [Full Cycle - exemplos de Docker (material de estudo)](https://github.com/devfullcycle/fc-devops-docker)
 - [dockerize](https://github.com/jwilder/dockerize)
 - [docker-wait-for-it](https://github.com/codeedu/docker-wait-for-it)
-- [Docker healthcheck — exemplo Full Cycle](https://github.com/devfullcycle/docker-healthcheck)
+- [Docker healthcheck - exemplo Full Cycle](https://github.com/devfullcycle/docker-healthcheck)
 
 Os três últimos links são referências históricas do curso, não dependências exigidas pelos exemplos acima. Os exemplos são modelos didáticos; valide o Compose, as imagens e os pré-requisitos reais antes da execução.
 

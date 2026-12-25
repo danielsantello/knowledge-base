@@ -1,4 +1,4 @@
-# Linux — Rede, IP e DNS
+# Linux - Rede, IP e DNS
 
 [Base de Conhecimento](../../README.md) › [Linux](README.md)
 
@@ -67,7 +67,7 @@ Em WSL, respeite o modo de rede e as configurações do Windows. Para investigar
 ## Referências
 
 - `man ip`, `man ip-neighbour`, `man ss`, `man resolvectl`
-- [Debian — Network setup](https://www.debian.org/doc/manuals/debian-reference/ch05.en.html)
+- [Debian - Network setup](https://www.debian.org/doc/manuals/debian-reference/ch05.en.html)
 - [WSL](../wsl.md)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>

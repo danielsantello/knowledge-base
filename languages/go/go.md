@@ -37,8 +37,8 @@
 <details open>
 <summary><strong>Estruturas de Dados</strong></summary>
 
-- [Array](go/array.md)
-- [Slice](go/slice.md)
+- [Array](../../docs/go/array.md)
+- [Slice](../../docs/go/slice.md)
 </details>
 
 <br>

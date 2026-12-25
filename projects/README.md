@@ -13,7 +13,7 @@
 
 ### Laboratórios e Estudos
 
-- [Full Cycle — Desafio Docker com Go](#full-cycle--desafio-docker-com-go)
+- [Full Cycle - Desafio Docker com Go](#full-cycle---desafio-docker-com-go)
 
 ### Projetos Pessoais
 
@@ -42,7 +42,7 @@ Desafio da pós-graduação em Go da Full Cycle envolvendo concorrência, requis
 
 Projetos desenvolvidos com foco no estudo e experimentação de conceitos, tecnologias e ferramentas.
 
-### Full Cycle — Desafio Docker com Go
+### Full Cycle - Desafio Docker com Go
 
 Exercício do módulo Docker da Full Cycle 3.0.
 

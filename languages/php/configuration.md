@@ -1,4 +1,4 @@
-# PHP — php.ini e configurações de execução
+# PHP - php.ini e configurações de execução
 
 [Base de Conhecimento](../../README.md) › [PHP](php.md)
 
@@ -59,9 +59,9 @@ HttpOnly impede leitura do cookie por JavaScript, não elimina todos os riscos d
 
 ## Referências
 
-- [PHP — arquivo de configuração](https://www.php.net/manual/pt_BR/configuration.file.php)
-- [PHP — diretivas centrais](https://www.php.net/manual/en/ini.core.php)
-- [PHP — configuração de sessões](https://www.php.net/manual/en/session.configuration.php)
+- [PHP - arquivo de configuração](https://www.php.net/manual/pt_BR/configuration.file.php)
+- [PHP - diretivas centrais](https://www.php.net/manual/en/ini.core.php)
+- [PHP - configuração de sessões](https://www.php.net/manual/en/session.configuration.php)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

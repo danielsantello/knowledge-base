@@ -1,4 +1,4 @@
-# Linux — Arquivos, diretórios e discos
+# Linux - Arquivos, diretórios e discos
 
 [Base de Conhecimento](../../README.md) › [Linux](README.md)
 
@@ -129,7 +129,7 @@ findmnt
 
 ## Redimensionamento de discos virtuais
 
-A expansão de um disco virtual não amplia automaticamente suas partições e sistemas de arquivos. Em VirtualBox, com máquina desligada, backup validado e formato de disco compatível, consulte `VBoxManage modifymedium disk` na documentação oficial. No convidado, identifique partições com `lsblk -f`, `findmnt` e `fdisk -l`. Procedimentos de expansão dependem de LVM, tipo de filesystem, posição da partição e layout. `resize2fs` é para ext2/3/4, não para XFS. Não delete a swap nem altere o fstab genericamente; preserve UUIDs e plano de recuperação. [VirtualBox — VBoxManage](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/vboxmanage.html).
+A expansão de um disco virtual não amplia automaticamente suas partições e sistemas de arquivos. Em VirtualBox, com máquina desligada, backup validado e formato de disco compatível, consulte `VBoxManage modifymedium disk` na documentação oficial. No convidado, identifique partições com `lsblk -f`, `findmnt` e `fdisk -l`. Procedimentos de expansão dependem de LVM, tipo de filesystem, posição da partição e layout. `resize2fs` é para ext2/3/4, não para XFS. Não delete a swap nem altere o fstab genericamente; preserve UUIDs e plano de recuperação. [VirtualBox - VBoxManage](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/vboxmanage.html).
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

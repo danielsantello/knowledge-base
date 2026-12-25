@@ -1,4 +1,4 @@
-# VS Code — Desenvolvimento remoto e organização do Explorer
+# VS Code - Desenvolvimento remoto e organização do Explorer
 
 [Base de Conhecimento](../README.md)
 

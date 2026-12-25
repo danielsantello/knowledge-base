@@ -1,4 +1,4 @@
-# Bootstrap — Grid responsivo e breakpoints
+# Bootstrap - Grid responsivo e breakpoints
 
 [Base de Conhecimento](../README.md) › Desenvolvimento
 
@@ -61,9 +61,9 @@ Com Sass do Bootstrap, use os mixins de breakpoints quando precisar acompanhar a
 
 ## Referências
 
-- [Bootstrap 5.3 — Breakpoints](https://getbootstrap.com/docs/5.3/layout/breakpoints/)
-- [Bootstrap 5.3 — Grid](https://getbootstrap.com/docs/5.3/layout/grid/)
-- [Bootstrap 5.3 — Spacing](https://getbootstrap.com/docs/5.3/utilities/spacing/)
+- [Bootstrap 5.3 - Breakpoints](https://getbootstrap.com/docs/5.3/layout/breakpoints/)
+- [Bootstrap 5.3 - Grid](https://getbootstrap.com/docs/5.3/layout/grid/)
+- [Bootstrap 5.3 - Spacing](https://getbootstrap.com/docs/5.3/utilities/spacing/)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

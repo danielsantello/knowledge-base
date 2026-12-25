@@ -1,4 +1,4 @@
-# Linux — APT e gerenciamento de pacotes
+# Linux - APT e gerenciamento de pacotes
 
 [Base de Conhecimento](../../README.md) › [Linux](README.md)
 

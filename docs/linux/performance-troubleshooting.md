@@ -1,4 +1,4 @@
-# Linux — Diagnóstico de lentidão em aplicações web
+# Linux - Diagnóstico de lentidão em aplicações web
 
 [Base de Conhecimento](../../README.md) › [Linux](README.md)
 
@@ -9,7 +9,7 @@
 - [Roteiro de investigação](#fluxo)
 - [Recursos e processos](#recursos)
 - [Correlacionar logs](#logs)
-- [strace — chamadas de sistema](#strace)
+- [strace - chamadas de sistema](#strace)
 - [Banco de dados e aplicação](#banco)
 - [Referências](#referências)
 
@@ -57,7 +57,7 @@ Os nomes e caminhos são exemplos; confirme os reais. Procure timestamps, IDs de
 
 <a id="strace"></a>
 
-## strace — chamadas de sistema
+## strace - chamadas de sistema
 
 strace é uma ferramenta de último nível para observar chamadas de sistema em um processo sob sua responsabilidade. Introduz overhead e pode expor conteúdo; use em laboratório ou janela autorizada limitada. Não anexe a todos os workers do PHP-FPM indiscriminadamente.
 
@@ -75,7 +75,7 @@ strace -tt -T -e trace=wait4 /bin/sh -c "sleep 1"
 
 ## Banco de dados e aplicação
 
-Verifique planos, consultas lentas, locks de transações, conexões, pool de workers e consumo de memória. Aumentar timeout ou buffer pool sem evidência pode piorar a saturação. General log e log de consultas sem índices são ferramentas temporárias que podem aumentar I/O e registrar segredos; capture com controle e restaure os parâmetros anteriores. Evite cargas artificiais de alocação ilimitada. Para reproduções, use dados fictícios e limites de CPU, memória e volume. Consulte [MySQL 8.4 — administração e tuning](../mysql-admin.md#tuning) e [PHP — configurações](../../languages/php/configuration.md).
+Verifique planos, consultas lentas, locks de transações, conexões, pool de workers e consumo de memória. Aumentar timeout ou buffer pool sem evidência pode piorar a saturação. General log e log de consultas sem índices são ferramentas temporárias que podem aumentar I/O e registrar segredos; capture com controle e restaure os parâmetros anteriores. Evite cargas artificiais de alocação ilimitada. Para reproduções, use dados fictícios e limites de CPU, memória e volume. Consulte [MySQL 8.4 - administração e tuning](../mysql-admin.md#tuning) e [PHP - configurações](../../languages/php/configuration.md).
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>
@@ -84,10 +84,10 @@ Verifique planos, consultas lentas, locks de transações, conexões, pool de wo
 
 ## Referências
 
-- [strace — manual](https://man7.org/linux/man-pages/man1/strace.1.html)
+- [strace - manual](https://man7.org/linux/man-pages/man1/strace.1.html)
 - `man vmstat`, `man ps`, `man journalctl`
 - [Serviços e logs](services-and-logs.md)
-- [MySQL — diagnóstico](../mysql-admin.md)
+- [MySQL - diagnóstico](../mysql-admin.md)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

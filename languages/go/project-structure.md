@@ -1,4 +1,4 @@
-# Go — Estrutura e inicialização de projetos
+# Go - Estrutura e inicialização de projetos
 
 [Base de Conhecimento](../../README.md) › [Go](go.md)
 
@@ -100,7 +100,7 @@ go run ./cmd/my-api
 ~~~
 
 Resultado: my-api. go run compila e executa temporariamente. O /cmd/my-api é o pacote executável; não é necessário gerar um binário permanente nesse passo.
-Se o remoto já possui conteúdo, clone-o em vez de iniciar outro histórico. Consulte [Git — configuração inicial](../../docs/git/setup.md).
+Se o remoto já possui conteúdo, clone-o em vez de iniciar outro histórico. Consulte [Git - configuração inicial](../../docs/git/setup.md).
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>
@@ -172,7 +172,7 @@ git push -u origin main
 git status -sb
 ~~~
 
--u configura o upstream. Uma saída somente com ## main...origin/main indica árvore limpa e sem divergência conhecida com a referência remota local; para verificar alterações recentes, faça git fetch origin antes de comparar. Se o projeto usa PRs, siga o fluxo acordado em vez de enviar diretamente para a main. Veja [Git — revisão de commits](../../docs/git/commit-workflow.md), [Git — remotos](../../docs/git/remotes-and-tags.md) e [SSH no GitHub](../../docs/git/github-ssh.md).
+-u configura o upstream. Uma saída somente com ## main...origin/main indica árvore limpa e sem divergência conhecida com a referência remota local; para verificar alterações recentes, faça git fetch origin antes de comparar. Se o projeto usa PRs, siga o fluxo acordado em vez de enviar diretamente para a main. Veja [Git - revisão de commits](../../docs/git/commit-workflow.md), [Git - remotos](../../docs/git/remotes-and-tags.md) e [SSH no GitHub](../../docs/git/github-ssh.md).
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>
@@ -181,9 +181,9 @@ git status -sb
 
 ## Referências
 
-- [Go — Organizing a Go module](https://go.dev/doc/modules/layout)
-- [Go — módulos e pacotes](go.md#módulos-e-pacotes)
-- [Go — database/sql e MySQL](database-sql.md)
+- [Go - Organizing a Go module](https://go.dev/doc/modules/layout)
+- [Go - módulos e pacotes](go.md#módulos-e-pacotes)
+- [Go - database/sql e MySQL](database-sql.md)
 - [Arquitetura em camadas](../../docs/architecture/layered-architecture.md)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>

@@ -1,4 +1,4 @@
-# Go — database/sql e conexão MySQL
+# Go - database/sql e conexão MySQL
 
 [Base de Conhecimento](../../README.md) › [Go](go.md)
 
@@ -111,10 +111,10 @@ sql.DB administra abertura/reutilização de conexões e descarte de conexões i
 
 ## Prática e referências
 
-- [Go — abertura de um database handle](https://go.dev/doc/database/open-handle)
-- [Go — gerenciamento de conexões](https://go.dev/doc/database/manage-connections)
-- [go-sql-driver/mysql — documentação do driver](https://github.com/go-sql-driver/mysql)
-- [MySQL — administração e diagnóstico](../../docs/mysql-admin.md)
+- [Go - abertura de um database handle](https://go.dev/doc/database/open-handle)
+- [Go - gerenciamento de conexões](https://go.dev/doc/database/manage-connections)
+- [go-sql-driver/mysql - documentação do driver](https://github.com/go-sql-driver/mysql)
+- [MySQL - administração e diagnóstico](../../docs/mysql-admin.md)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

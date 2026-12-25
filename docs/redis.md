@@ -1,4 +1,4 @@
-# Redis — Conceitos e comandos
+# Redis - Conceitos e comandos
 
 [Base de Conhecimento](../README.md) › Bancos de Dados
 
@@ -12,8 +12,8 @@
 - [Contadores](#contadores)
 - [Bitmaps](#bits)
 - [Listas e filas](#listas)
-- [Sets — conjuntos](#sets)
-- [Sorted sets — rankings](#ranking)
+- [Sets - conjuntos](#sets)
+- [Sorted sets - rankings](#ranking)
 - [Referências](#referências)
 
 <a id="conceitos"></a>
@@ -131,7 +131,7 @@ LPUSH/RPUSH inserem à esquerda/direita; LPOP/RPOP retiram da esquerda/direita. 
 
 <a id="sets"></a>
 
-## Sets — conjuntos
+## Sets - conjuntos
 
 ~~~redis
 SADD grupo:a ana bruno carla
@@ -151,7 +151,7 @@ Os membros são únicos e não possuem ordem garantida. SINTER retorna a interse
 
 <a id="ranking"></a>
 
-## Sorted sets — rankings
+## Sorted sets - rankings
 
 ~~~redis
 ZADD ranking 100 ana 200 bruno 150 carla
@@ -173,10 +173,10 @@ Membros únicos são ordenados por score. Índices e ranks começam em zero; -1 
 
 ## Referências
 
-- [Redis — comandos](https://redis.io/docs/latest/commands/)
-- [Redis — segurança](https://redis.io/docs/latest/operate/oss_and_stack/management/security/)
-- [Redis — tipos de dados](https://redis.io/docs/latest/develop/data-types/)
-- [Redis — persistência](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)
+- [Redis - comandos](https://redis.io/docs/latest/commands/)
+- [Redis - segurança](https://redis.io/docs/latest/operate/oss_and_stack/management/security/)
+- [Redis - tipos de dados](https://redis.io/docs/latest/develop/data-types/)
+- [Redis - persistência](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)
 - [Docker](docker.md)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>

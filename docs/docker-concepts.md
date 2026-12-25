@@ -1,6 +1,6 @@
-# Docker — Conceitos e arquitetura
+# Docker - Conceitos e arquitetura
 
-[Base de Conhecimento](../README.md) / Docker — Conceitos e arquitetura
+[Base de Conhecimento](../README.md) / Docker - Conceitos e arquitetura
 
 Este guia apresenta o funcionamento do Docker e a relação entre containers, imagens, armazenamento e registries. Complementa os guias de comandos e exemplos práticos da base.
 
@@ -247,7 +247,7 @@ Para reproduzir a mesma construção com maior previsibilidade, também fixe as 
 <a id="referencias"></a>
 ## Referências e próximos passos
 
-- [Docker Learn — What is a container?](https://docs.docker.com/learn/content/what-is-a-container/)
+- [Docker Learn - What is a container?](https://docs.docker.com/learn/content/what-is-a-container/)
 - [Docker Engine security](https://docs.docker.com/engine/security/)
 - [Docker Storage](https://docs.docker.com/engine/storage/)
 - [Storage drivers](https://docs.docker.com/engine/storage/drivers/)
@@ -257,14 +257,14 @@ Para reproduzir a mesma construção com maior previsibilidade, também fixe as 
 
 Documentação complementar nesta base:
 
-- [Docker — comandos](docker.md)
-- [Dockerfile — construção e publicação](dockerfile.md)
-- [Docker Compose — gerenciamento de aplicações](docker-compose.md)
-- [Docker Compose — exemplos práticos](docker-compose-examples.md)
-- [Docker — segurança e análise de imagens](docker-security.md)
-- [Red Hat — o que é o kernel Linux?](https://www.redhat.com/pt-br/topics/linux/what-is-the-linux-kernel)
-- [Referência complementar — redes Docker](https://stack.desenvolvedor.expert/appendix/docker/rede.html)
-- [Referência complementar — armazenamento Docker](https://stack.desenvolvedor.expert/appendix/docker/armazenamento.html)
+- [Docker - comandos](docker.md)
+- [Dockerfile - construção e publicação](dockerfile.md)
+- [Docker Compose - gerenciamento de aplicações](docker-compose.md)
+- [Docker Compose - exemplos práticos](docker-compose-examples.md)
+- [Docker - segurança e análise de imagens](docker-security.md)
+- [Red Hat - o que é o kernel Linux?](https://www.redhat.com/pt-br/topics/linux/what-is-the-linux-kernel)
+- [Referência complementar - redes Docker](https://stack.desenvolvedor.expert/appendix/docker/rede.html)
+- [Referência complementar - armazenamento Docker](https://stack.desenvolvedor.expert/appendix/docker/armazenamento.html)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 

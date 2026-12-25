@@ -1,6 +1,10 @@
 # Base de Conhecimento
 Este repositório reúne os principais comandos, conceitos e experimentos realizados ao longo da jornada de aprendizado, servindo também como índice para projetos desenvolvidos.
 
+## Índice de conceitos
+
+Consulte o [índice de conceitos](docs/indice-de-conceitos.md) para localizar assuntos, comandos e técnicas por palavras-chave, com atalhos de A a Z e links diretos às seções da documentação.
+
 ## Conteúdo
 
 ### Infraestrutura
@@ -9,24 +13,24 @@ Este repositório reúne os principais comandos, conceitos e experimentos realiz
 - [Linux](docs/linux/README.md)
   - [Comando tree](docs/tree.md)
 - [Bash - variáveis de ambiente e medição de tempo](docs/bash.md)
-- [Docker — Conceitos e arquitetura](docs/docker-concepts.md)
+- [Docker - Conceitos e arquitetura](docs/docker-concepts.md)
 - [Docker](docs/docker.md)
 - [Dockerfile](docs/dockerfile.md)
 - [Docker Compose](docs/docker-compose.md)
-- [Docker Compose — Exemplos práticos](docs/docker-compose-examples.md)
-- [Docker — Segurança e análise de imagens](docs/docker-security.md)
+- [Docker Compose - Exemplos práticos](docs/docker-compose-examples.md)
+- [Docker - Segurança e análise de imagens](docs/docker-security.md)
 - [Apache e Nginx](docs/web-servers.md)
-- [Certbot — Certificados TLS](docs/certbot.md)
-- [OpenSSL — TLS e certificados](docs/openssl.md)
-- [Postfix — Diagnóstico de e-mail e filas](docs/postfix.md)
+- [Certbot - Certificados TLS](docs/certbot.md)
+- [OpenSSL - TLS e certificados](docs/openssl.md)
+- [Postfix - Diagnóstico de e-mail e filas](docs/postfix.md)
 
 ### Desenvolvimento
 
 - [Expressões regulares](docs/regex.md)
-- [ngrok — Teste local de webhooks](docs/ngrok.md)
-- [Electron — Aplicações desktop](docs/electron.md)
-- [Bootstrap — Grid responsivo e breakpoints](docs/bootstrap-breakpoints.md)
-- [VS Code — Desenvolvimento remoto e organização do Explorer](docs/vscode.md)
+- [ngrok - Teste local de webhooks](docs/ngrok.md)
+- [Electron - Aplicações desktop](docs/electron.md)
+- [Bootstrap - Grid responsivo e breakpoints](docs/bootstrap-breakpoints.md)
+- [VS Code - Desenvolvimento remoto e organização do Explorer](docs/vscode.md)
 
 - [SSH - Autenticação por Chaves](docs/ssh-keys.md)
 - [Git](docs/git/README.md)
@@ -43,10 +47,10 @@ Este repositório reúne os principais comandos, conceitos e experimentos realiz
 ### Bancos de Dados
 
 - [MySQL - cliente de linha de comando em Docker](docs/mysql.md)
-- [MySQL 8.4 — Administração e diagnóstico](docs/mysql-admin.md)
-- [MySQL 8.4 — Consultas e técnicas SQL](docs/mysql-queries.md)
-- [Redis — Conceitos e comandos](docs/redis.md)
-- [Sphinx Search — Conceitos e consultas](docs/sphinx.md)
+- [MySQL 8.4 - Administração e diagnóstico](docs/mysql-admin.md)
+- [MySQL 8.4 - Consultas e técnicas SQL](docs/mysql-queries.md)
+- [Redis - Conceitos e comandos](docs/redis.md)
+- [Sphinx Search - Conceitos e consultas](docs/sphinx.md)
 - Manticore
 
 ### Observabilidade

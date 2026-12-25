@@ -1,4 +1,4 @@
-# OpenSSL — TLS e certificados
+# OpenSSL - TLS e certificados
 
 [Base de Conhecimento](../README.md) › Infraestrutura
 
@@ -74,10 +74,10 @@ Apache utiliza SSLCertificateFile para certificado e cadeia (Apache 2.4.8 ou sup
 
 ## Referências
 
-- [OpenSSL — req](https://docs.openssl.org/3.0/man1/openssl-req/)
-- [OpenSSL — x509](https://docs.openssl.org/3.0/man1/openssl-x509/)
-- [OpenSSL — s_client](https://docs.openssl.org/3.0/man1/openssl-s_client/)
-- [Apache — mod_ssl](https://httpd.apache.org/docs/2.4/mod/mod_ssl.html)
+- [OpenSSL - req](https://docs.openssl.org/3.0/man1/openssl-req/)
+- [OpenSSL - x509](https://docs.openssl.org/3.0/man1/openssl-x509/)
+- [OpenSSL - s_client](https://docs.openssl.org/3.0/man1/openssl-s_client/)
+- [Apache - mod_ssl](https://httpd.apache.org/docs/2.4/mod/mod_ssl.html)
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

@@ -1,4 +1,4 @@
-# Linux — Serviços e logs
+# Linux - Serviços e logs
 
 [Base de Conhecimento](../../README.md) › [Linux](README.md)
 
@@ -70,7 +70,7 @@ Em sistemas com logrotate, examine a configuração e faça uma simulação:
 ls -l /etc/logrotate.d/
 sudo logrotate --debug /etc/logrotate.conf
 ~~~
-A execução em debug não altera logs nem estado. O mecanismo de reabertura do arquivo depende da aplicação; use a configuração mantida pelo serviço. Para journald, ajuste a retenção de forma planejada após verificar espaço e requisitos. Consulte [Docker — logs](../docker.md#logs) para containers.
+A execução em debug não altera logs nem estado. O mecanismo de reabertura do arquivo depende da aplicação; use a configuração mantida pelo serviço. Para journald, ajuste a retenção de forma planejada após verificar espaço e requisitos. Consulte [Docker - logs](../docker.md#logs) para containers.
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>

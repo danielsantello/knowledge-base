@@ -1,4 +1,4 @@
-# Docker — Segurança e análise de imagens
+# Docker - Segurança e análise de imagens
 
 [Base de Conhecimento](../README.md) / [Docker](docker.md)
 
