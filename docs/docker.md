@@ -1,6 +1,10 @@
 # Docker
 
+[Base de Conhecimento](../README.md) › Docker
+
 Para entender o funcionamento das imagens, containers e recursos do Docker, consulte [Docker - Conceitos e arquitetura](docker-concepts.md).
+
+<a id="sumário"></a>
 
 ## Sumário
 
@@ -75,6 +79,9 @@ sudo service docker status
 	 ...
 ```
 
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
 ## Iniciando o serviço do Docker
 ```sh
 sudo service docker start
@@ -88,10 +95,16 @@ sudo service docker start
      ...
 ```
 
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
 ## Parando o serviço do Docker
 ```sh
 sudo service docker stop
 ```
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
 
 ## Consultando ajuda
 ```sh
@@ -99,6 +112,9 @@ docker version
 docker run --help
 docker ps --help
 ```
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
 
 ## Testando a instalação
 ```sh
@@ -111,6 +127,9 @@ Hello from Docker!
 This message shows that your installation appears to be working correctly.
 ...
 ```
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
 
 ## Containers
 ### Listando containers
@@ -416,6 +435,9 @@ docker cp java-app:/tmp/heapdump.hprof ./heapdump.hprof
 
 O redirecionamento de `jstack` cria um arquivo no host; o heap dump é gerado dentro do container e precisa ser copiado. Não presuma que o PID seja 1. JREs e imagens mínimas podem não conter essas ferramentas. Dumps podem causar pausas, ocupar muito espaço e conter dados sensíveis: use apenas com autorização e não versione os arquivos.
 
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
 ## Volumes
 ### Listando volumes criados
 ```sh
@@ -470,6 +492,9 @@ docker volume rm datadir
 ```sh
 docker run -d --name nginx-server -p 8080:80 --mount type=volume,source=datadir,target=/app nginx
 ```
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
 
 ## Imagens
 ### Listando imagens criadas
@@ -528,6 +553,9 @@ docker rmi -f $(docker images -q)
 ```sh
 docker image prune
 ```
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
 
 ## Networks
 ### Tipos de networks
@@ -627,6 +655,9 @@ docker inspect -f '{{range.NetworkSettings.Networks}}{{.IPAddress}}{{end}}' ubun
 docker inspect -f '{{range.NetworkSettings.Networks}}{{.IPAddress}}{{end}}' f293d0c2b0e5
 ```
 
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
 ## Logs
 **Sintaxe**
 
@@ -647,6 +678,9 @@ docker logs -f laravel
 ```sh
 docker logs --tail 20 nginx
 ```
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
 
 ## Resumo dos principais comandos
 ```sh
@@ -683,3 +717,6 @@ docker inspect -f '{{range.NetworkSettings.Networks}}{{.IPAddress}}{{end}}' <con
 docker logs <container_id|container_name>
 docker logs -f <container_id|container_name> (fica em modo de exibição dos logs)
 ```
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>

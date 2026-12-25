@@ -4,6 +4,13 @@
 
 Referência prática para Debian, Ubuntu e ambientes Linux/WSL. Verifique a distribuição e se o serviço está instalado no host ou em containers antes de aplicar comandos de administração.
 
+<a id="sumário"></a>
+
+## Sumário
+
+- [Conteúdo](#conteúdo)
+- [Complementos](#complementos)
+
 ## Conteúdo
 
 - [Arquivos, diretórios e discos](files-and-storage.md)
@@ -18,6 +25,9 @@ Referência prática para Debian, Ubuntu e ambientes Linux/WSL. Verifique a dist
 - [update-alternatives - seleção de executáveis](update-alternatives.md)
 - [SFTP com OpenSSH](sftp.md)
 
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
 ## Complementos
 
 - [Bash](../bash.md)
@@ -29,3 +39,6 @@ Referência prática para Debian, Ubuntu e ambientes Linux/WSL. Verifique a dist
 - [Certificados TLS com Certbot](../certbot.md)
 - [OpenSSL - TLS e certificados](../openssl.md)
 - [Postfix - diagnóstico de e-mail e filas](../postfix.md)
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>

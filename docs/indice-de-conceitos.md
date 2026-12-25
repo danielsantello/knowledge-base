@@ -164,7 +164,7 @@ Estilo arquitetural baseado em recursos e representações.
 
 Acrescentar elementos a slices, observando capacidade e realocação.
 
-**Consultar:** [Go - slice: Append](go/slice.md#append) · [Go - slice: Pré-alocando memória](go/slice.md#pré-alocando-memória).
+**Consultar:** [Go - slice: Append](../languages/go/slice.md#append) · [Go - slice: Pré-alocando memória](../languages/go/slice.md#pré-alocando-memória).
 
 <a id="apt-apt-apt-get-apt-cache-dpkg"></a>
 
@@ -204,7 +204,7 @@ Consultar, pesquisar, comparar e ordenar conteúdo.
 
 Coleção de tamanho fixo, inicialização e acesso por índice.
 
-**Consultar:** [Go - array](go/array.md).
+**Consultar:** [Go - array](../languages/go/array.md).
 
 <a id="authorized-keys"></a>
 
@@ -354,7 +354,7 @@ Distinguir camadas de imagem e camada gravável do container.
 
 Consultar a capacidade de um slice.
 
-**Consultar:** [Go - slice: Len e Cap](go/slice.md#len-e-cap).
+**Consultar:** [Go - slice: Len e Cap](../languages/go/slice.md#len-e-cap).
 
 <a id="cat"></a>
 
@@ -818,6 +818,14 @@ Gerenciar armazenamento persistente.
 Instruções para construir imagens e exemplos por tecnologia.
 
 **Consultar:** [Dockerfile: Instruções](dockerfile.md#instruções) · [Dockerfile: Exemplos](dockerfile.md#exemplos).
+
+<a id="documentacao-padrao"></a>
+
+#### Documentação (padrão)
+
+Organizar fontes de verdade, navegação, sumários, listas e índices de conceitos.
+
+**Consultar:** [Padrão de documentação](documentation-standard.md) · [Markdown](markdown.md).
 
 <a id="dsn-go-mysql"></a>
 
@@ -1361,7 +1369,7 @@ Instanciar uma dependência somente quando necessário.
 
 Consultar tamanho de array ou comprimento de slice.
 
-**Consultar:** [Go - array: Exibindo o tamanho de um array](go/array.md#exibindo-o-tamanho-de-um-array) · [Go - slice: Len e Cap](go/slice.md#len-e-cap).
+**Consultar:** [Go - array: Exibindo o tamanho de um array](../languages/go/array.md#exibindo-o-tamanho-de-um-array) · [Go - slice: Len e Cap](../languages/go/slice.md#len-e-cap).
 
 <a id="less"></a>
 
@@ -1408,7 +1416,7 @@ Investigar eventos do sistema, aplicação web, containers, banco e e-mail.
 
 Criar slice e pré-alocar memória.
 
-**Consultar:** [Go - slice: Declarando um slice](go/slice.md#declarando-um-slice) · [Go - slice: Pré-alocando memória](go/slice.md#pré-alocando-memória).
+**Consultar:** [Go - slice: Declarando um slice](../languages/go/slice.md#declarando-um-slice) · [Go - slice: Pré-alocando memória](../languages/go/slice.md#pré-alocando-memória).
 
 <a id="man-help-apropos-whatis"></a>
 
@@ -1653,7 +1661,7 @@ Investigar envio de e-mail, DNS, filas e logs.
 
 Reservar capacidade para reduzir realocações.
 
-**Consultar:** [Go - slice: Pré-alocando memória](go/slice.md#pré-alocando-memória).
+**Consultar:** [Go - slice: Pré-alocando memória](../languages/go/slice.md#pré-alocando-memória).
 
 <a id="projetos-go-estrutura-cmd-internal"></a>
 
@@ -1803,7 +1811,7 @@ Consultar discos, uso e pontos de montagem.
 
 Estrutura de tamanho dinâmico com comprimento, capacidade e memória compartilhada.
 
-**Consultar:** [Go - slice: O que é um Slice?](go/slice.md#o-que-é-um-slice) · [Go - slice: Compartilhamento de memória](go/slice.md#compartilhamento-de-memória) · [Go - slice: Len e Cap](go/slice.md#len-e-cap).
+**Consultar:** [Go - slice: O que é um Slice?](../languages/go/slice.md#o-que-é-um-slice) · [Go - slice: Compartilhamento de memória](../languages/go/slice.md#compartilhamento-de-memória) · [Go - slice: Len e Cap](../languages/go/slice.md#len-e-cap).
 
 <a id="smtp"></a>
 

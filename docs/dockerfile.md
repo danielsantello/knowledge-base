@@ -1,6 +1,10 @@
 # Dockerfile
 
+[Base de Conhecimento](../README.md) › Dockerfile
+
 Para entender o funcionamento das imagens, containers e recursos do Docker, consulte [Docker - Conceitos e arquitetura](docker-concepts.md).
+
+<a id="sumário"></a>
 
 ## Sumário
 
@@ -48,6 +52,9 @@ docker build -f Dockerfile.prod -t danielsantello1982/app:latest .
 > - o parâmetro `-f` deve ser usado quando o nome do dockerfile não segue o padrão.  
 > - o ponto (`.`) representa o contexto de build, indicando que os arquivos necessários para a construção da imagem estão no diretório atual.
 
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
 ## Adicionando tags
 **Sintaxe**
 
@@ -87,6 +94,9 @@ danielsantello1982/app:1.0
                abc123
 ```
 
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
 
 ## Publicando imagens
 ```sh
@@ -120,6 +130,9 @@ docker push "${DOCKERHUB_USER}/exemplo1:1.0"
 
 Confirme a visibilidade do repositório antes de publicar. Configure um gerenciador de credenciais e nunca coloque tokens em comandos literais, Dockerfiles ou arquivos versionados. Em CI, use o armazenamento de segredos da plataforma. Consulte [docker login](https://docs.docker.com/reference/cli/docker/login/).
 
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
 ## Instruções
 - `FROM` → define a imagem base utilizada na construção da nova imagem
 - `RUN` → executa comandos durante o processo de build
@@ -137,6 +150,9 @@ Confirme a visibilidade do repositório antes de publicar. Configure um gerencia
 | ENV        | Build e Runtime |
 | CMD        | Runtime         |
 | ENTRYPOINT | Runtime         |
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
 
 ## Exemplos
 ### Hello World
@@ -668,6 +684,9 @@ O mapeamento publica apenas no loopback. A aplicação escuta em `0.0.0.0` dentr
 
 Referências: [npm ci](https://docs.npmjs.com/cli/npm-ci/) e [Docker - Node.js](https://docs.docker.com/guides/nodejs/).
 
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
 ## Resumo dos principais comandos
 ```sh
 docker build -t danielsantello1982/minhaimagem:latest .
@@ -675,3 +694,6 @@ docker build -t danielsantello1982/minhaimagem:latest . -f DockerfileName
 docker push danielsantello1982/minhaimagem:latest
 docker pull danielsantello1982/minhaimagem:latest
 ```
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>

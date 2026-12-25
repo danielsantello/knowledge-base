@@ -1,9 +1,35 @@
 # Base de Conhecimento
+
 Este repositório reúne os principais comandos, conceitos e experimentos realizados ao longo da jornada de aprendizado, servindo também como índice para projetos desenvolvidos.
+
+<a id="sumário"></a>
+
+## Sumário
+
+- [Índice de conceitos](#índice-de-conceitos)
+- [Padrão de documentação](#padrão-de-documentação)
+- [Conteúdo](#conteúdo)
+  - [Infraestrutura](#infraestrutura)
+  - [Desenvolvimento](#desenvolvimento)
+  - [Linguagens](#linguagens)
+  - [Bancos de Dados](#bancos-de-dados)
+  - [Observabilidade](#observabilidade)
+  - [Arquitetura](#arquitetura)
+  - [Projetos](#projetos)
 
 ## Índice de conceitos
 
 Consulte o [índice de conceitos](docs/indice-de-conceitos.md) para localizar assuntos, comandos e técnicas por palavras-chave, com atalhos de A a Z e links diretos às seções da documentação.
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
+## Padrão de documentação
+
+Consulte o [padrão de documentação](docs/documentation-standard.md) para criar e atualizar guias, READMEs e índices de conceitos de maneira consistente.
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
 
 ## Conteúdo
 
@@ -26,6 +52,7 @@ Consulte o [índice de conceitos](docs/indice-de-conceitos.md) para localizar as
 
 ### Desenvolvimento
 
+- [Markdown - sintaxe e exemplos](docs/markdown.md)
 - [Expressões regulares](docs/regex.md)
 - [ngrok - Teste local de webhooks](docs/ngrok.md)
 - [Electron - Aplicações desktop](docs/electron.md)
@@ -39,8 +66,8 @@ Consulte o [índice de conceitos](docs/indice-de-conceitos.md) para localizar as
 
 ### Linguagens
 
-- [Go](/languages/go/go.md)
-- [PHP](/languages/php/php.md)
+- [Go](languages/go/go.md)
+- [PHP](languages/php/php.md)
 - Node.js
 
 ### Bancos de Dados
@@ -71,3 +98,6 @@ Consulte o [índice de conceitos](docs/indice-de-conceitos.md) para localizar as
 ### Projetos
 
 - [Projetos desenvolvidos](projects/README.md)
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>

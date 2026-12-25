@@ -1,6 +1,6 @@
 # Git - Autenticação SSH no GitHub
 
-[Base de Conhecimento](../../README.md) / [Git](README.md)
+[Base de Conhecimento](../../README.md) › [Git](README.md)
 
 <a id="sumário"></a>
 ## Sumário

@@ -1,6 +1,9 @@
-
 # WSL
+
+[Base de Conhecimento](../README.md) › WSL
 > Para trabalhar com o WSL (Windows Subsystem for Linux), execute o PowerShell como administrador.
+
+<a id="sumário"></a>
 
 ## Sumário
 
@@ -24,6 +27,9 @@
 wsl --update
 ```
 
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
 ## Selecionando a versão
 **Sintaxe**
 
@@ -33,6 +39,9 @@ wsl --update
 ```sh
 wsl --set-default-version 2
 ```
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
 
 ## Mudando a versão de uma distribuição
 **Sintaxe**
@@ -45,10 +54,16 @@ wsl --set-version Ubuntu 1
 ```
 > **Observação:** Atualmente existem apenas duas versões do WSL. O Docker funciona apenas com WSL 2.
 
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
 ## Exibindo distribuições existentes
 ```sh
 wsl --list --online
 ```
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
 
 ## Instalando distribuições
 **Sintaxe**
@@ -60,6 +75,9 @@ wsl --list --online
 wsl --install -d Ubuntu
 ```
 
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
 ## Acessando distribuições
 **Sintaxe**
 
@@ -70,15 +88,24 @@ wsl --install -d Ubuntu
 wsl.exe -d Ubuntu
 ```
 
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
 ## Exibindo as distribuições instaladas
 ```sh
 wsl --list -v
 ```
 
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
 ## Parando todas as instâncias ativas
 ```sh
 wsl --shutdown
 ```
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
 
 ## Parando uma distribuição
 **Sintaxe**
@@ -90,6 +117,9 @@ wsl --shutdown
 wsl --terminate Ubuntu
 ```
 
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
 ## Removendo uma distribuição
 **Sintaxe**
 
@@ -99,6 +129,9 @@ wsl --terminate Ubuntu
 ```sh
 wsl --unregister Ubuntu
 ```
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
 
 ## Limitando recursos da máquina principal
 Edite o arquivo:
@@ -112,11 +145,17 @@ processors=4
 swap=1GB
 ```
 
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
 ## Pacotes básicos para instalar nas distribuições Ubuntu
 ```sh
 apt-get update && \
 apt-get install -y iproute2 net-tools iputils-ping dnsutils traceroute curl wget
 ```
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
 
 ## Resumo dos principais comandos
 ```sh
@@ -127,8 +166,14 @@ wsl --shutdown
 wsl --unregister Ubuntu
 ```
 
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
 ## Referências
 
 - [Configurações avançadas do WSL (.wslconfig)](https://learn.microsoft.com/pt-br/windows/wsl/wsl-config#configuration-setting-for-wslconfig)
 - [WSL2 + Docker - material de estudo](https://github.com/codeedu/wsl2-docker-quickstart)
 - [VS Code - Desenvolvimento remoto](vscode.md)
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>

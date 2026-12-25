@@ -1,6 +1,8 @@
-# Pacote fmt
+# Go - Array
 
-<a href="../../../README.md">Base de Conhecimento</a> › <a href="../../../goland.md">Go</a> › <a href="packages.md">Pacotes</a> › fmt
+[Base de Conhecimento](../../README.md) › [Go](go.md) › Array
+
+<a id="sumário"></a>
 
 ## Sumário
 - [Declarando um array sem valores iniciais](#declarando-um-array-sem-valores-iniciais)

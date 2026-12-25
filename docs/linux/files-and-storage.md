@@ -161,7 +161,6 @@ Alternativa: `dos2unix meu_script.sh`, após instalar o pacote dos2unix. Padroni
 
 - [Leitura e comparação de texto](text-tools.md)
 - `man file`, `man locate`, `man mkdir`, `man touch`, `man rmdir`
-
 - `man ls`, `man cp`, `man find`, `man du`, `man df`, `man lsblk`
 - [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html)
 

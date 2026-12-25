@@ -4,6 +4,20 @@
 
 Git é um sistema distribuído de controle de versão. Esta seção reúne referências e procedimentos de uso do Git no desenvolvimento de software.
 
+<a id="sumário"></a>
+
+## Sumário
+
+- [Conteúdo](#conteúdo)
+  - [Configuração inicial](#configuração-inicial)
+  - [Repositórios](#repositórios)
+  - [Fluxo de trabalho](#fluxo-de-trabalho)
+  - [Distribuição de versões](#distribuição-de-versões)
+  - [Autenticação](#autenticação)
+- [Referências](#referências)
+  - [Folhas de consulta rápida (PDF)](#folhas-de-consulta-rápida-pdf)
+  - [Documentação](#documentação)
+
 ## Conteúdo
 
 ### Configuração inicial
@@ -28,6 +42,9 @@ Git é um sistema distribuído de controle de versão. Esta seção reúne refer
 - [Autenticação SSH no GitHub](github-ssh.md) - agente SSH, cadastro da chave pública e mudança do remoto.
 - [SSH - Autenticação por Chaves](/docs/ssh-keys.md) - configuração de acesso por SSH.
 
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
 ## Referências
 
 ### Folhas de consulta rápida (PDF)
@@ -41,3 +58,6 @@ Os PDFs são disponibilizados pelos seus autores nos links de origem. Atenção:
 ### Documentação
 
 - [Documentação oficial do Git](https://git-scm.com/docs).
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>

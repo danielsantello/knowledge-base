@@ -1,6 +1,8 @@
 # SSH - Autenticação por Chaves (SSH Keys)
 
-<a href="../README.md">Base de Conhecimento [←]</a>
+<a href="../README.md">Base de Conhecimento</a>
+
+<a id="sumário"></a>
 
 ## Sumário
 

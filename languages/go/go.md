@@ -2,6 +2,8 @@
 
 <a href="/README.md">Base de Conhecimento</a>
 
+<a id="sumário"></a>
+
 ## Sumário
 
 <details open>
@@ -37,8 +39,8 @@
 <details open>
 <summary><strong>Estruturas de Dados</strong></summary>
 
-- [Array](../../docs/go/array.md)
-- [Slice](../../docs/go/slice.md)
+- [Array](array.md)
+- [Slice](slice.md)
 </details>
 
 <br>

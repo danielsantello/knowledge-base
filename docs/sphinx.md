@@ -88,4 +88,3 @@ No MySQL, a pesquisa textual utiliza um índice FULLTEXT e MATCH(colunas) AGAINS
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>
-
