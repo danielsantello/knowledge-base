@@ -118,6 +118,8 @@ having count(*) >= 2
 
 ## JOIN, INNER, OUTER, CROSS, USING e NATURAL
 
+Consulte o [guia visual exclusivo de JOINs](../sql/joins/README.md) para comparar resultados e os [exemplos específicos do Oracle](../sql/joins/oracle.md), incluindo a sintaxe legada.
+
 | Junção | Resultado |
 | --- | --- |
 | INNER JOIN | Linhas com correspondência na condição. |

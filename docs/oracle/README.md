@@ -18,6 +18,7 @@ Referência prática para consulta e reutilização de trechos SQL e PL/SQL. Os 
 
 - [Fundamentos e ferramentas](fundamentals.md)
 - [Consultas SQL](queries.md)
+  - [Guia visual de JOINs](../sql/joins/README.md)
 - [DML e transações](transactions.md)
 - [DDL e objetos de banco](ddl.md)
 - [Privilégios e dicionário de dados](privileges.md)

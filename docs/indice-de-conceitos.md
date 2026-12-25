@@ -76,6 +76,7 @@
 | Organizar um novo projeto Go | [Projetos Go (estrutura, cmd, internal)](#projetos-go-estrutura-cmd-internal) · [go mod init / tidy](#go-mod-init-tidy) · [.gitignore](#gitignore) |
 | Testar e compilar um projeto Go | [go test](#go-test) · [Análise estática (go vet)](#analise-estatica-go-vet) · [Compilação cruzada (GOOS, GOARCH)](#compilacao-cruzada-goos-goarch) |
 | Consultar MySQL pelo Go e diagnosticar o banco | [database/sql (Go)](#database-sql-go) · [Pool de conexões (Go, sql.DB)](#pool-de-conexoes-go-sql-db) · [EXPLAIN (MySQL)](#explain-mysql) · [Tuning MySQL](#tuning-mysql) |
+| Escolher a junção certa e localizar linhas sem correspondência | [Guia visual de JOINs](#join-guia-visual) · [LEFT JOIN](#left-join) · [INNER JOIN](#inner-join) · [FULL OUTER JOIN](#full-outer-join) · [Anti-join](#anti-join) |
 | Escrever consultas e junções no Oracle | [SELECT](#select-distinct-oracle) · [JOIN](#joins-oracle) · [GROUP BY / HAVING](#group-by-having-oracle) · [Subconsultas](#subconsultas-oracle) |
 | Formatar datas, valores, nulos e textos no Oracle | [Máscaras de data e número](#mascaras-oracle) · [NVL / COALESCE](#nvl-coalesce-oracle) · [Funções de caracteres](#funcoes-caracteres-oracle) |
 | Alterar dados e controlar a transação no Oracle | [MERGE](#merge-oracle) · [DML](#dml-oracle) · [COMMIT / ROLLBACK](#transacao-oracle) · [FOR UPDATE](#for-update-oracle) |
@@ -169,6 +170,14 @@ Configurar programas sem embutir valores no código.
 Verificar problemas no código Go sem executar testes.
 
 **Consultar:** [Go - testes: Análise estática](../languages/go/testing.md#vet).
+
+<a id="anti-join"></a>
+
+#### Anti-join (LEFT JOIN sem par)
+
+Identificar linhas sem correspondência, usando LEFT JOIN filtrado ou NOT EXISTS.
+
+**Consultar:** [Guia de JOINs - Anti-join (LEFT JOIN sem par)](sql/joins/pitfalls.md#exists).
 
 <a id="apache"></a>
 
@@ -407,6 +416,14 @@ Distinguir camadas de imagem e camada gravável do container.
 Consultar a capacidade de um slice.
 
 **Consultar:** [Go - slice: Len e Cap](../languages/go/slice.md#len-e-cap).
+
+<a id="cardinalidade-join"></a>
+
+#### Cardinalidade e duplicidades (JOIN)
+
+Entender a multiplicação de pares em relacionamentos um-para-muitos e muitos-para-muitos.
+
+**Consultar:** [Guia de JOINs - Cardinalidade e duplicidades (JOIN)](sql/joins/pitfalls.md#multiplicidade).
 
 <a id="case-decode-oracle"></a>
 
@@ -679,6 +696,14 @@ Diagnosticar e corrigir finais de linha Windows/Linux.
 Ver agendamento, sintaxe e ambiente de execução.
 
 **Consultar:** [Linux - cron: Sintaxe e exemplos](linux/cron.md#sintaxe) · [Linux - cron: Ambiente, logs e concorrência](linux/cron.md#execução).
+
+<a id="cross-join"></a>
+
+#### CROSS JOIN (produto cartesiano)
+
+Combinar cada linha de A com cada linha de B.
+
+**Consultar:** [Guia de JOINs - CROSS JOIN (produto cartesiano)](sql/joins/README.md#cross).
 
 <a id="cte-recursiva-with-recursive"></a>
 
@@ -1014,6 +1039,14 @@ Comparar resultados de subconsultas e testar existência.
 
 **Consultar:** [Oracle - EXISTS / ANY / ALL (Oracle)](oracle/queries.md#subconsultas).
 
+<a id="exists-not-exists-join"></a>
+
+#### EXISTS / NOT EXISTS (JOIN)
+
+Testar presença ou ausência sem multiplicar as linhas da origem.
+
+**Consultar:** [Guia de JOINs - EXISTS / NOT EXISTS (JOIN)](sql/joins/pitfalls.md#exists).
+
 <a id="expiracao-ttl-redis"></a>
 
 #### Expiração (TTL, Redis)
@@ -1124,6 +1157,14 @@ Formatar strings, números e outros valores.
 Instruções de construção de imagens Docker.
 
 **Consultar:** [Dockerfile: Instruções](dockerfile.md#instruções).
+
+<a id="full-outer-join"></a>
+
+#### FULL OUTER JOIN
+
+Preservar correspondências e linhas sem par dos dois lados.
+
+**Consultar:** [Guia de JOINs - FULL OUTER JOIN](sql/joins/README.md#full).
 
 <a id="fulltext-mysql"></a>
 
@@ -1442,6 +1483,14 @@ Consultar índices e investigar planos de execução.
 
 **Consultar:** [MySQL - administração: Planos, índices e manutenção](mysql-admin.md#planos) · [MySQL - consultas: FULLTEXT - busca textual nativa](mysql-queries.md#fulltext).
 
+<a id="inner-join"></a>
+
+#### INNER JOIN
+
+Retornar somente os pares correspondentes.
+
+**Consultar:** [Guia de JOINs - INNER JOIN](sql/joins/README.md#inner).
+
 <a id="innodb"></a>
 
 #### InnoDB
@@ -1521,6 +1570,14 @@ Construir imagem Java e investigar aplicação em execução.
 
 **Consultar:** [Dockerfile: Java](dockerfile.md#java) · [Docker: Diagnóstico de aplicações Java](docker.md#diagnóstico-de-aplicações-java).
 
+<a id="join-guia-visual"></a>
+
+#### JOIN (guia visual)
+
+Escolher o tipo de junção por diagramas e exemplos de resultados.
+
+**Consultar:** [Guia de JOINs - JOIN (guia visual)](sql/joins/README.md).
+
 <a id="joins-oracle"></a>
 
 #### JOIN, INNER, LEFT, RIGHT, FULL, CROSS (Oracle)
@@ -1574,6 +1631,14 @@ Construir aplicações Laravel com Nginx e PHP-FPM.
 Instanciar uma dependência somente quando necessário.
 
 **Consultar:** [PHP - Lazy Loading: Lazy Loading](../languages/php/patterns/lazy-loading.md#lazy-loading) · [PHP - Lazy Loading: Resolução das dependências](../languages/php/patterns/lazy-loading.md#resolução).
+
+<a id="left-join"></a>
+
+#### LEFT JOIN
+
+Preservar todas as linhas de A, com B quando houver par.
+
+**Consultar:** [Guia de JOINs - LEFT JOIN](sql/joins/README.md#left).
 
 <a id="len-go"></a>
 
@@ -1757,6 +1822,14 @@ Isolar a visão dos recursos de um processo em container Linux.
 
 **Consultar:** [Docker - conceitos: Como funcionam os containers](docker-concepts.md#containers-linux).
 
+<a id="natural-join-using"></a>
+
+#### NATURAL JOIN / USING
+
+Comparar junções por nomes compartilhados com JOIN ON explícito.
+
+**Consultar:** [Guia de JOINs - NATURAL JOIN / USING](sql/joins/oracle.md#ansi).
+
 <a id="negociacao-de-conteudo"></a>
 
 #### Negociação de conteúdo
@@ -1805,6 +1878,14 @@ Compreender primeira, segunda e terceira formas normais.
 
 **Consultar:** [Oracle - Normalização (modelo relacional)](oracle/fundamentals.md#relacional).
 
+<a id="null-em-join"></a>
+
+#### NULL em JOIN
+
+Entender a lógica de correspondência de chaves nulas e testar ausência corretamente.
+
+**Consultar:** [Guia de JOINs - NULL em JOIN](sql/joins/pitfalls.md#nulos).
+
 <a id="nulls-first-last-oracle"></a>
 
 #### NULLS FIRST / NULLS LAST (Oracle)
@@ -1827,6 +1908,14 @@ Tratar ausência de valor e selecionar alternativas.
 <a id="letra-o"></a>
 
 ### O
+
+<a id="on-where-join"></a>
+
+#### ON versus WHERE (OUTER JOIN)
+
+Distinguir condição de correspondência de filtro do resultado.
+
+**Consultar:** [Guia de JOINs - ON versus WHERE (OUTER JOIN)](sql/joins/pitfalls.md#on-where).
 
 <a id="openssl"></a>
 
@@ -2050,6 +2139,14 @@ Referência de REST, restrições, maturidade e representações.
 
 **Consultar:** [REST](architecture/rest.md).
 
+<a id="right-join"></a>
+
+#### RIGHT JOIN
+
+Preservar todas as linhas de B, com A quando houver par.
+
+**Consultar:** [Guia de JOINs - RIGHT JOIN](sql/joins/README.md#right).
+
 <a id="round-trunc-mod-oracle"></a>
 
 #### ROUND / TRUNC / MOD (Oracle)
@@ -2088,6 +2185,14 @@ Evitar versionar credenciais e incluir segredos na imagem.
 Consultar dados e eliminar duplicatas na projeção.
 
 **Consultar:** [Oracle - SELECT / DISTINCT (Oracle)](oracle/queries.md#select).
+
+<a id="self-join"></a>
+
+#### SELF JOIN
+
+Relacionar uma tabela com ela mesma usando aliases.
+
+**Consultar:** [Guia de JOINs - SELF JOIN](sql/joins/pitfalls.md#self).
 
 <a id="senha-passwd"></a>
 
@@ -2160,6 +2265,14 @@ Estrutura de tamanho dinâmico com comprimento, capacidade e memória compartilh
 Diagnóstico de conexão de e-mail no Postfix.
 
 **Consultar:** [Postfix: DNS e conexão SMTP](postfix.md#dns).
+
+<a id="somente-a-b-join"></a>
+
+#### Somente A ou somente B (JOIN)
+
+Localizar chaves sem correspondência em ambos os lados.
+
+**Consultar:** [Guia de JOINs - Somente A ou somente B (JOIN)](sql/joins/README.md#exclusive).
 
 <a id="sort"></a>
 
