@@ -76,6 +76,7 @@
 | Organizar um novo projeto Go | [Projetos Go (estrutura, cmd, internal)](#projetos-go-estrutura-cmd-internal) · [go mod init / tidy](#go-mod-init-tidy) · [.gitignore](#gitignore) |
 | Testar e compilar um projeto Go | [go test](#go-test) · [Análise estática (go vet)](#analise-estatica-go-vet) · [Compilação cruzada (GOOS, GOARCH)](#compilacao-cruzada-goos-goarch) |
 | Consultar MySQL pelo Go e diagnosticar o banco | [database/sql (Go)](#database-sql-go) · [Pool de conexões (Go, sql.DB)](#pool-de-conexoes-go-sql-db) · [EXPLAIN (MySQL)](#explain-mysql) · [Tuning MySQL](#tuning-mysql) |
+| Criar objetos, consultar grants e extrair campos no Oracle | [Oracle Database](#oracle-database) · [Alter table (Oracle)](#alter-table-oracle) · [GRANT / REVOKE (Oracle)](#grant-revoke-oracle) · [REGEXP_SUBSTR (Oracle)](#regexp-substr-oracle) |
 | Agregar valores, comparar tabelas ou consultar hierarquia SQL | [GROUP_CONCAT](#group-concat) · [Comparação de tabelas (SQL)](#comparacao-de-tabelas-sql) · [CTE recursiva (WITH RECURSIVE)](#cte-recursiva-with-recursive) |
 | Escolher arquitetura e montar dependências PHP | [Arquitetura em camadas](#arquitetura-em-camadas) · [DDD (Domain-Driven Design)](#ddd-domain-driven-design) · [Clean Architecture](#clean-architecture) · [Lazy Loading](#lazy-loading) |
 | Configurar PHP e converter encoding | [php.ini](#php-ini) · [Cookies de sessão (PHP)](#cookies-de-sessao-php) · [Encoding (PHP, mbstring, iconv)](#encoding-php-mbstring-iconv) |
@@ -125,6 +126,14 @@ Criar uma conta no Linux.
 Executar tarefas em horários definidos.
 
 **Consultar:** [Linux - cron: Crontab do usuário e do sistema](linux/cron.md#crontab) · [Linux - cron: Sintaxe e exemplos](linux/cron.md#sintaxe).
+
+<a id="alter-table-oracle"></a>
+
+#### Alter table (Oracle)
+
+Adicionar, modificar, renomear e remover colunas e alterar tabelas.
+
+**Consultar:** [Oracle - Alter table (Oracle)](oracle/ddl.md#colunas).
 
 <a id="ambiente-env-variaveis-de-ambiente"></a>
 
@@ -276,6 +285,14 @@ Mapear arquivo ou diretório do host dentro de um container.
 Manipular bits associados a uma chave.
 
 **Consultar:** [Redis: Bitmaps](redis.md#bits).
+
+<a id="boolean-oracle-sql"></a>
+
+#### Boolean (Oracle SQL)
+
+Usar BOOLEAN no SQL a partir do 23ai ou representar valores por CHAR/NUMBER nas versões anteriores.
+
+**Consultar:** [Oracle - Boolean (Oracle SQL)](oracle/ddl.md#tabelas).
 
 <a id="bootstrap"></a>
 
@@ -460,6 +477,14 @@ Definir o processo iniciado em um container.
 
 **Consultar:** [Dockerfile: Instruções](dockerfile.md#instruções).
 
+<a id="comment-on-oracle"></a>
+
+#### COMMENT ON (Oracle)
+
+Documentar tabelas e colunas no dicionário.
+
+**Consultar:** [Oracle - COMMENT ON (Oracle)](oracle/ddl.md#comentarios).
+
 <a id="commit-git"></a>
 
 #### Commit (Git)
@@ -515,6 +540,14 @@ Operar com elementos únicos e conjuntos.
 Usar CTE recursiva no MySQL como alternativa a hierarquias Oracle.
 
 **Consultar:** [MySQL - consultas: Hierarquia com WITH RECURSIVE (alternativa a CONNECT BY PRIOR)](mysql-queries.md#hierarquia).
+
+<a id="constraints-oracle"></a>
+
+#### Constraints (Oracle)
+
+Criar PK, FK, UNIQUE, CHECK e controlar validação de dados existentes.
+
+**Consultar:** [Oracle - Constraints (Oracle)](oracle/ddl.md#constraints).
 
 <a id="contadores-redis"></a>
 
@@ -658,6 +691,14 @@ Consultar espaço em disco, diretórios e dispositivos.
 Investigar recursos, logs, banco e aplicação.
 
 **Consultar:** [Linux - diagnóstico: Roteiro de investigação](linux/performance-troubleshooting.md#fluxo) · [Linux - diagnóstico: Recursos e processos](linux/performance-troubleshooting.md#recursos) · [Linux - diagnóstico: Banco de dados e aplicação](linux/performance-troubleshooting.md#banco).
+
+<a id="dicionario-de-dados-oracle"></a>
+
+#### Dicionário de dados (Oracle)
+
+Consultar grants de objetos, colunas e usuários pelas views documentadas.
+
+**Consultar:** [Oracle - Dicionário de dados (Oracle)](oracle/privileges.md#objetos).
 
 <a id="diff"></a>
 
@@ -1144,6 +1185,14 @@ Configurar acesso a módulos Go privados.
 
 **Consultar:** [Go - módulos privados: GOPRIVATE](../languages/go/private-modules.md#goprivate) · [Go - módulos privados: Autenticação por SSH](../languages/go/private-modules.md#ssh).
 
+<a id="grant-revoke-oracle"></a>
+
+#### GRANT / REVOKE (Oracle)
+
+Conceder, consultar e retirar privilégios de objetos.
+
+**Consultar:** [Oracle - GRANT / REVOKE (Oracle)](oracle/privileges.md#grants).
+
 <a id="grep"></a>
 
 #### grep
@@ -1238,6 +1287,14 @@ Entender, listar, baixar e remover imagens.
 
 **Consultar:** [Docker - conceitos: Imagem, container e camadas](docker-concepts.md#imagem-container) · [Docker: Imagens](docker.md#imagens).
 
+<a id="indice-baseado-em-funcao-oracle"></a>
+
+#### Índice baseado em função (Oracle)
+
+Indexar expressões, inclusive valores nulos mapeados por NVL.
+
+**Consultar:** [Oracle - Índice baseado em função (Oracle)](oracle/ddl.md#indices).
+
 <a id="indice-de-busca-sphinx"></a>
 
 #### Índice de busca (Sphinx)
@@ -1269,6 +1326,14 @@ Investigar cache de páginas, espera de locks e memória.
 Inserir dados de uma consulta e tratar duplicidades conforme o caso.
 
 **Consultar:** [MySQL - consultas: INSERT IGNORE e INSERT ... SELECT](mysql-queries.md#insert-ignore).
+
+<a id="instead-of-oracle"></a>
+
+#### INSTEAD OF (Oracle)
+
+Redefinir uma operação DML em uma view mediante trigger.
+
+**Consultar:** [Oracle - INSTEAD OF (Oracle)](oracle/ddl.md#triggers).
 
 <a id="integracao-cliente-servidor-go"></a>
 
@@ -1576,6 +1641,14 @@ Inspecionar e verificar certificados e conexões TLS.
 
 **Consultar:** [OpenSSL: Consultar versão e certificados](openssl.md#diagnóstico) · [OpenSSL: Verificar um servidor TLS](openssl.md#verificação).
 
+<a id="oracle-database"></a>
+
+#### Oracle Database
+
+Consultar modelos SQL/PLSQL de objetos, privilégios e funções.
+
+**Consultar:** [Oracle - Oracle Database](oracle/README.md).
+
 <a id="overlayfs"></a>
 
 #### OverlayFS
@@ -1663,6 +1736,14 @@ Reservar capacidade para reduzir realocações.
 
 **Consultar:** [Go - slice: Pré-alocando memória](../languages/go/slice.md#pré-alocando-memória).
 
+<a id="primary-key-foreign-key-oracle"></a>
+
+#### Primary key / Foreign key (Oracle)
+
+Definir chaves primárias e relacionamentos referenciais.
+
+**Consultar:** [Oracle - Primary key / Foreign key (Oracle)](oracle/ddl.md#constraints).
+
 <a id="projetos-go-estrutura-cmd-internal"></a>
 
 #### Projetos Go (estrutura, cmd, internal)
@@ -1709,6 +1790,14 @@ Direcionar a entrada e saídas do shell.
 Banco em memória e comandos por estrutura de dados.
 
 **Consultar:** [Redis: Conceitos e ambiente de testes](redis.md#conceitos).
+
+<a id="regexp-substr-oracle"></a>
+
+#### REGEXP_SUBSTR (Oracle)
+
+Extrair campos delimitados preservando posições de campos vazios.
+
+**Consultar:** [Oracle - REGEXP_SUBSTR (Oracle)](oracle/functions.md#regexp-substr).
 
 <a id="release-github"></a>
 
@@ -1781,6 +1870,14 @@ Alterar a senha da própria conta Linux.
 
 **Consultar:** [Linux - sistema: Consultar usuários e alterar senha](linux/system.md#usuários).
 
+<a id="sequence-oracle"></a>
+
+#### Sequence, NEXTVAL e CURRVAL (Oracle)
+
+Gerar identificadores com uma sequence e consultar seu valor.
+
+**Consultar:** [Oracle - Sequence, NEXTVAL e CURRVAL (Oracle)](oracle/ddl.md#sequences).
+
 <a id="servicos-systemctl-systemd"></a>
 
 #### Serviços (systemctl, systemd)
@@ -1789,6 +1886,14 @@ Consultar status, iniciar, parar e recarregar serviços.
 
 **Consultar:** [Linux - serviços e logs: Gerenciando serviços](linux/services-and-logs.md#systemd) · [Apache e Nginx: Inspeção e recarga](web-servers.md#serviços).
 
+<a id="set-unused-oracle"></a>
+
+#### SET UNUSED (Oracle)
+
+Tornar coluna inacessível e programar sua remoção física.
+
+**Consultar:** [Oracle - SET UNUSED (Oracle)](oracle/ddl.md#colunas).
+
 <a id="sftp"></a>
 
 #### SFTP
@@ -1796,6 +1901,14 @@ Consultar status, iniciar, parar e recarregar serviços.
 Transferir arquivos via SSH e configurar conta restrita.
 
 **Consultar:** [Linux - SFTP: Conexão e transferência](linux/sftp.md#cliente) · [Linux - SFTP: Conta restrita a SFTP - exemplo Debian/Ubuntu](linux/sftp.md#restrito).
+
+<a id="sinonimo-oracle"></a>
+
+#### Sinônimo (Oracle)
+
+Criar nome alternativo privado ou público para um objeto.
+
+**Consultar:** [Oracle - Sinônimo (Oracle)](oracle/ddl.md#sinonimos).
 
 <a id="sistemas-de-arquivos"></a>
 
@@ -1917,12 +2030,28 @@ Limitar variáveis e alterações de ambiente a uma execução.
 
 **Consultar:** [Bash: Limitar o ambiente a uma execução](bash.md#subshell).
 
+<a id="substr-instr-oracle"></a>
+
+#### SUBSTR e INSTR (Oracle)
+
+Localizar delimitadores e extrair substrings sem expressão regular.
+
+**Consultar:** [Oracle - SUBSTR e INSTR (Oracle)](oracle/functions.md#substr-instr).
+
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>
 
 <a id="letra-t"></a>
 
 ### T
+
+<a id="tabela-temporaria-oracle"></a>
+
+#### Tabela temporária (Oracle)
+
+Criar tabela temporária global e escolher duração dos dados.
+
+**Consultar:** [Oracle - Tabela temporária (Oracle)](oracle/ddl.md#tabelas).
 
 <a id="tags-docker"></a>
 
@@ -1979,6 +2108,14 @@ Consultar e configurar fusos horários nos ambientes.
 Exibir árvore de diretórios, excluir padrões e exportar.
 
 **Consultar:** [tree: Exibindo a estrutura de diretórios](tree.md#estrutura) · [tree: Ignorando arquivos e diretórios](tree.md#ignorando) · [tree: Exportando a estrutura](tree.md#exportando).
+
+<a id="trigger-oracle"></a>
+
+#### Trigger (Oracle)
+
+Gerar valores na inserção ou implementar operações DML na view.
+
+**Consultar:** [Oracle - Trigger (Oracle)](oracle/ddl.md#triggers).
 
 <a id="trivy"></a>
 
@@ -2049,6 +2186,14 @@ Distinguir variáveis locais e exportadas.
 Copiar dependências para vendor e construir com módulos privados.
 
 **Consultar:** [Go - módulos privados: Vendoring](../languages/go/private-modules.md#vendoring).
+
+<a id="view-oracle"></a>
+
+#### View (Oracle)
+
+Criar e substituir consultas nomeadas.
+
+**Consultar:** [Oracle - View (Oracle)](oracle/ddl.md#views).
 
 <a id="volumes-docker"></a>
 

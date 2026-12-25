@@ -72,6 +72,7 @@ Consulte o [padrão de documentação](docs/documentation-standard.md) para cria
 
 ### Bancos de Dados
 
+- [Oracle Database - SQL e PL/SQL](docs/oracle/README.md)
 - [MySQL - cliente de linha de comando em Docker](docs/mysql.md)
 - [MySQL 8.4 - Administração e diagnóstico](docs/mysql-admin.md)
 - [MySQL 8.4 - Consultas e técnicas SQL](docs/mysql-queries.md)
