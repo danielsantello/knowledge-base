@@ -31,7 +31,6 @@ Consulte o [índice de conceitos](docs/indice-de-conceitos.md) para localizar as
 - [Electron - Aplicações desktop](docs/electron.md)
 - [Bootstrap - Grid responsivo e breakpoints](docs/bootstrap-breakpoints.md)
 - [VS Code - Desenvolvimento remoto e organização do Explorer](docs/vscode.md)
-
 - [SSH - Autenticação por Chaves](docs/ssh-keys.md)
 - [Git](docs/git/README.md)
 - GitHub
