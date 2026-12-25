@@ -21,6 +21,8 @@
 	- [fmt](/languages/go/standard-library/fmt.md)
 - [Módulos e Pacotes](#módulos-e-pacotes)
 	- [Adicionar e organizar dependências](#adicionar-e-organizar-dependências)
+- [Estrutura e inicialização de projetos](project-structure.md)
+- [database/sql e MySQL](database-sql.md)
 - [Testes e análise estática](testing.md)
 - [Compilação](build.md)
 - [Módulos privados e vendoring](private-modules.md)

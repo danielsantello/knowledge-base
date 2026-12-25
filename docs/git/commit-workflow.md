@@ -9,6 +9,7 @@
 - [Antes do staging](#antes)
 - [Preparando um commit coeso](#staging)
 - [Commit e publicação](#publicação)
+- [Conventional Commits](#conventional-commits)
 - [Referências](#referências)
 
 <a id="antes"></a>
@@ -56,7 +57,8 @@ git diff --cached
 | Comando | Finalidade |
 | --- | --- |
 | `git diff` | Comparar arquivos rastreados na árvore de trabalho com o staging |
-| `git diff --cached` | Comparar o staging com o último commit |
+| `git diff --cached` (ou `--staged`) | Comparar o staging com o último commit (ou histórico vazio no primeiro commit) |
+| `git diff HEAD` | Comparar arquivos rastreados no estado local com o último commit, quando HEAD existe |
 | `git diff --cached --check` | Verificar problemas no conteúdo preparado |
 | `git diff --cached --stat` | Resumir arquivos e linhas alteradas |
 
@@ -96,6 +98,28 @@ git status -sb
 ```
 
 Em repositórios que exigem pull request, publique a branch de trabalho e siga o fluxo de revisão, sem contornar proteções. A mensagem do commit deve refletir a alteração de fato realizada.
+
+<div align="right"><a href="#sumário">Sumário [↑]</a></div>
+<div align="center">· · ·</div>
+
+<a id="conventional-commits"></a>
+
+## Conventional Commits
+
+Convenção de mensagens no formato tipo, escopo opcional e descrição: `tipo(escopo): descrição`. Os tipos abaixo são convenções úteis; feat e fix têm semântica definida na especificação, enquanto os demais podem variar de acordo com o projeto.
+
+| Tipo | Finalidade |
+| --- | --- |
+| feat | Nova funcionalidade |
+| fix | Correção de defeito |
+| docs | Documentação |
+| test | Testes |
+| refactor | Reorganização sem alterar o comportamento pretendido |
+| chore | Manutenção e preparação técnica |
+| build | Compilação ou dependências |
+| ci | Integração e entrega contínuas |
+
+Exemplos: `chore: initialize Go project` e `refactor: use structured server logging`. Para uma mudança Go, formate os arquivos alterados com gofmt e execute go test ./... antes de preparar o commit. No primeiro push de uma branch autorizada, `git push -u origin main` configura seu upstream; depois, git push usa a configuração de push aplicável. Confirme remoto, branch e estado antes de publicar.
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>
