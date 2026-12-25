@@ -18,7 +18,7 @@ Consulta e administração de privilégios por meio de interfaces documentadas. 
 
 ## GRANT e REVOKE
 
-Conceda somente os privilégios necessários, por exemplo `SELECT` para leitura, `INSERT`/`UPDATE` para escrita e `EXECUTE` para um package. `GRANT ALL` é amplo e não deve ser o padrão. `REVOKE` retira o privilégio concedido; confira outros grants, roles e dependências antes de alterar permissões.
+Conceda somente os privilégios necessários, por exemplo `SELECT` para leitura, `INSERT`/`UPDATE` para escrita e `EXECUTE` para um package. `GRANT ALL` é amplo e não deve ser o padrão. Privilégios de sistema (por exemplo `CREATE TABLE`) são distintos dos privilégios sobre objetos. `WITH GRANT OPTION` permite repassar um privilégio de objeto concedido a um usuário; não deve ser aplicado indiscriminadamente. Evite conceder a `PUBLIC`, pois alcança todos os usuários. `REVOKE` retira o privilégio concedido; confira outros grants, roles e dependências antes de alterar permissões.
 
 **Script:** [`grants.sql`](scripts/grants.sql).
 

@@ -25,6 +25,8 @@ Modelos para criação, alteração e consulta de objetos. Os nomes são fictíc
 
 Use `CREATE TABLE` para criar uma tabela convencional e `ALTER TABLE ... RENAME TO` para renomeá-la. `CREATE GLOBAL TEMPORARY TABLE` cria uma definição permanente com dados privados por sessão; `ON COMMIT DELETE ROWS` elimina as linhas no commit e `ON COMMIT PRESERVE ROWS` mantém os dados até o fim da sessão. Para Oracle 11g/19c, represente booleanos com `CHAR(1)` ou `NUMBER(1)` e uma restrição `CHECK`; o tipo SQL `BOOLEAN` foi introduzido no Oracle 23ai.
 
+Também é possível criar uma tabela a partir de uma consulta (`CREATE TABLE ... AS SELECT`); ela não replica automaticamente todas as constraints, índices, grants e demais características da origem. Revise esses objetos separadamente.
+
 **Script:** [`table.sql`](scripts/table.sql).
 
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
@@ -51,6 +53,8 @@ Use `CREATE TABLE` para criar uma tabela convencional e `ALTER TABLE ... RENAME 
 - `CHECK`: valida uma condição; combine com `NOT NULL` quando necessário.
 - `ENABLE NOVALIDATE`: exige a regra nas alterações subsequentes sem validar todos os dados já existentes. Corrija as inconsistências e execute `ENABLE VALIDATE` depois.
 
+Para adicionar NOT NULL a uma coluna existente, use `ALTER TABLE app_owner.cliente_exemplo MODIFY (nome CONSTRAINT cliente_nome_nn NOT NULL)` após validar os dados. Consulte `USER_CONSTRAINTS` e `USER_CONS_COLUMNS` para examinar definições e colunas. Uma PK ou UNIQUE usa um índice adequado; não é obrigatório que seja um novo índice único em todos os casos.
+
 `USING INDEX TABLESPACE` pode ser empregado na criação de PK/UNIQUE conforme a estratégia de armazenamento.
 
 **Script:** [`constraint.sql`](scripts/constraint.sql).
@@ -62,7 +66,7 @@ Use `CREATE TABLE` para criar uma tabela convencional e `ALTER TABLE ... RENAME 
 
 ## Sequences, NEXTVAL e CURRVAL
 
-Uma sequence gera valores numéricos independentes das transações. `NEXTVAL` obtém o próximo valor e `CURRVAL` consulta o último valor obtido pela sessão após uma chamada a `NEXTVAL`. Lacunas são normais, inclusive em rollback ou cache; não trate a sequence como numeração fiscal ou contador sem lacunas. Ajuste `START WITH` ao criar uma sequence para uma tabela existente.
+Uma sequence gera valores numéricos independentes das transações. `NEXTVAL` obtém o próximo valor e `CURRVAL` consulta o último valor obtido pela sessão após uma chamada a `NEXTVAL`. Lacunas são normais, inclusive em rollback ou cache; não trate a sequence como numeração fiscal ou contador sem lacunas. Ajuste `START WITH` ao criar uma sequence para uma tabela existente. Quando necessário e permitido, `ALTER SEQUENCE ... MAXVALUE` pode aumentar o limite de uma sequence existente; observe versão e restrições.
 
 **Script:** [`sequence.sql`](scripts/sequence.sql).
 
@@ -73,7 +77,7 @@ Uma sequence gera valores numéricos independentes das transações. `NEXTVAL` o
 
 ## Índices e colunas nulas
 
-Um índice B-tree comum não inclui entradas em que todas as colunas da chave são nulas. Um índice baseado em função, como `NVL(id_grupo, -1)`, pode representar nulos por um valor reservado; use uma expressão correspondente na consulta e verifique o plano de execução. A alternativa `ONLINE NOLOGGING` deve ser avaliada conforme versão, edição, disponibilidade e exigências de recuperação. Evite aplicá-la como padrão.
+Um índice B-tree comum não inclui entradas em que todas as colunas da chave são nulas. Um índice baseado em função, como `NVL(id_grupo, -1)`, pode representar nulos por um valor reservado; use uma expressão correspondente na consulta e verifique o plano de execução. A alternativa `ONLINE NOLOGGING` deve ser avaliada conforme versão, edição, disponibilidade e exigências de recuperação. Evite aplicá-la como padrão. Índices bitmap podem representar valores nulos e são comuns em cargas analíticas com pouca concorrência de DML, mas não são uma escolha automática só por baixa cardinalidade. Índices compostos têm múltiplas colunas; ordem, seletividade e perfil de consultas influenciam seu uso.
 
 **Script:** [`index.sql`](scripts/index.sql).
 
@@ -84,7 +88,7 @@ Um índice B-tree comum não inclui entradas em que todas as colunas da chave s�
 
 ## Views
 
-`CREATE OR REPLACE VIEW` define uma consulta reutilizável. A view de exemplo expõe registros ativos de uma tabela; examine dependências e permissões antes de substituí-la. Views comuns não armazenam os resultados como uma tabela materializada.
+`CREATE OR REPLACE VIEW` define uma consulta reutilizável. A view de exemplo expõe registros ativos de uma tabela; examine dependências e permissões antes de substituí-la. Views comuns não armazenam os resultados como uma tabela materializada. Materialized views mantêm resultados de consulta de acordo com estratégia de refresh; seus comentários podem ser definidos por `COMMENT ON MATERIALIZED VIEW`. Nem todas as views aceitam DML diretamente.
 
 **Script:** [`view.sql`](scripts/view.sql).
 

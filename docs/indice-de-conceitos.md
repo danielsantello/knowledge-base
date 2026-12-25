@@ -76,6 +76,9 @@
 | Organizar um novo projeto Go | [Projetos Go (estrutura, cmd, internal)](#projetos-go-estrutura-cmd-internal) · [go mod init / tidy](#go-mod-init-tidy) · [.gitignore](#gitignore) |
 | Testar e compilar um projeto Go | [go test](#go-test) · [Análise estática (go vet)](#analise-estatica-go-vet) · [Compilação cruzada (GOOS, GOARCH)](#compilacao-cruzada-goos-goarch) |
 | Consultar MySQL pelo Go e diagnosticar o banco | [database/sql (Go)](#database-sql-go) · [Pool de conexões (Go, sql.DB)](#pool-de-conexoes-go-sql-db) · [EXPLAIN (MySQL)](#explain-mysql) · [Tuning MySQL](#tuning-mysql) |
+| Escrever consultas e junções no Oracle | [SELECT](#select-distinct-oracle) · [JOIN](#joins-oracle) · [GROUP BY / HAVING](#group-by-having-oracle) · [Subconsultas](#subconsultas-oracle) |
+| Formatar datas, valores, nulos e textos no Oracle | [Máscaras de data e número](#mascaras-oracle) · [NVL / COALESCE](#nvl-coalesce-oracle) · [Funções de caracteres](#funcoes-caracteres-oracle) |
+| Alterar dados e controlar a transação no Oracle | [MERGE](#merge-oracle) · [DML](#dml-oracle) · [COMMIT / ROLLBACK](#transacao-oracle) · [FOR UPDATE](#for-update-oracle) |
 | Criar objetos, consultar grants e extrair campos no Oracle | [Oracle Database](#oracle-database) · [Alter table (Oracle)](#alter-table-oracle) · [GRANT / REVOKE (Oracle)](#grant-revoke-oracle) · [REGEXP_SUBSTR (Oracle)](#regexp-substr-oracle) |
 | Agregar valores, comparar tabelas ou consultar hierarquia SQL | [GROUP_CONCAT](#group-concat) · [Comparação de tabelas (SQL)](#comparacao-de-tabelas-sql) · [CTE recursiva (WITH RECURSIVE)](#cte-recursiva-with-recursive) |
 | Escolher arquitetura e montar dependências PHP | [Arquitetura em camadas](#arquitetura-em-camadas) · [DDD (Domain-Driven Design)](#ddd-domain-driven-design) · [Clean Architecture](#clean-architecture) · [Lazy Loading](#lazy-loading) |
@@ -111,6 +114,14 @@ Restrição de acesso por conta e chave pública.
 
 **Consultar:** [SSH: Boas práticas](ssh-keys.md#boas-práticas) · [Linux - SFTP: Conta restrita a SFTP - exemplo Debian/Ubuntu](linux/sftp.md#restrito).
 
+<a id="add-months-oracle"></a>
+
+#### ADD_MONTHS, MONTHS_BETWEEN (Oracle)
+
+Deslocar datas em meses e calcular diferença em meses.
+
+**Consultar:** [Oracle - ADD_MONTHS, MONTHS_BETWEEN (Oracle)](oracle/functions.md#datas).
+
 <a id="adduser"></a>
 
 #### adduser
@@ -126,6 +137,14 @@ Criar uma conta no Linux.
 Executar tarefas em horários definidos.
 
 **Consultar:** [Linux - cron: Crontab do usuário e do sistema](linux/cron.md#crontab) · [Linux - cron: Sintaxe e exemplos](linux/cron.md#sintaxe).
+
+<a id="aliases-sql-oracle"></a>
+
+#### Aliases SQL (Oracle)
+
+Nomear colunas projetadas e expressões em consultas.
+
+**Consultar:** [Oracle - Aliases SQL (Oracle)](oracle/queries.md#select).
 
 <a id="alter-table-oracle"></a>
 
@@ -215,6 +234,14 @@ Coleção de tamanho fixo, inicialização e acesso por índice.
 
 **Consultar:** [Go - array](../languages/go/array.md).
 
+<a id="q-quote-oracle"></a>
+
+#### Aspas alternativas (q-quote, Oracle)
+
+Representar literais que contêm aspas simples.
+
+**Consultar:** [Oracle - Aspas alternativas (q-quote, Oracle)](oracle/functions.md#literais).
+
 <a id="authorized-keys"></a>
 
 #### authorized_keys
@@ -237,6 +264,14 @@ Arquivo de chaves públicas autorizadas no servidor SSH.
 Exportar e restaurar dados em formato SQL.
 
 **Consultar:** [MySQL - administração: Backup lógico e restauração](mysql-admin.md#backup).
+
+<a id="banco-instancia-schema-oracle"></a>
+
+#### Banco, instância e schema (Oracle)
+
+Distinguir arquivos, memória/processos, proprietário e sessão.
+
+**Consultar:** [Oracle - Banco, instância e schema (Oracle)](oracle/fundamentals.md#arquitetura).
 
 <a id="bash"></a>
 
@@ -373,6 +408,14 @@ Consultar a capacidade de um slice.
 
 **Consultar:** [Go - slice: Len e Cap](../languages/go/slice.md#len-e-cap).
 
+<a id="case-decode-oracle"></a>
+
+#### CASE / DECODE (Oracle)
+
+Aplicar expressões condicionais em SQL.
+
+**Consultar:** [Oracle - CASE / DECODE (Oracle)](oracle/functions.md#condicionais).
+
 <a id="cat"></a>
 
 #### cat
@@ -493,6 +536,14 @@ Preparar, revisar e publicar alterações.
 
 **Consultar:** [Git - commits: Preparando um commit coeso](git/commit-workflow.md#staging) · [Git - commits: Commit e publicação](git/commit-workflow.md#publicação).
 
+<a id="transacao-oracle"></a>
+
+#### COMMIT, ROLLBACK e SAVEPOINT (Oracle)
+
+Controlar confirmação e reversão de alterações.
+
+**Consultar:** [Oracle - COMMIT, ROLLBACK e SAVEPOINT (Oracle)](oracle/transactions.md#transacao).
+
 <a id="comparacao-de-tabelas-sql"></a>
 
 #### Comparação de tabelas (SQL)
@@ -597,6 +648,14 @@ Configurações de cookies e sessões.
 
 **Consultar:** [PHP - configuração: Cookies de sessão](../languages/php/configuration.md#sessões).
 
+<a id="agregacoes-oracle"></a>
+
+#### COUNT, SUM, AVG, MIN, MAX (Oracle)
+
+Agregar linhas e distinguir contagem de valores não nulos.
+
+**Consultar:** [Oracle - COUNT, SUM, AVG, MIN, MAX (Oracle)](oracle/queries.md#agregacao).
+
 <a id="cp-mv-rm-rmdir"></a>
 
 #### cp, mv, rm, rmdir
@@ -660,6 +719,14 @@ Organizar código em torno do domínio de negócio.
 
 **Consultar:** [Arquitetura em camadas: Conceitos](architecture/layered-architecture.md#conceitos) · [Arquitetura em camadas: Estrutura de módulos e camadas](architecture/layered-architecture.md#estrutura).
 
+<a id="categorias-sql-oracle"></a>
+
+#### DDL, DML, DCL e TCL
+
+Identificar categorias de instruções SQL e controle transacional.
+
+**Consultar:** [Oracle - DDL, DML, DCL e TCL](oracle/fundamentals.md#categorias-sql).
+
 <a id="dependencias-go-modules"></a>
 
 #### Dependências (Go modules)
@@ -675,6 +742,14 @@ Adicionar, organizar e atualizar dependências.
 Usar abstrações e construir dependências na composição da aplicação.
 
 **Consultar:** [Arquitetura em camadas: Regra de dependências](architecture/layered-architecture.md#dependências) · [PHP - Lazy Loading: Resolução das dependências](../languages/php/patterns/lazy-loading.md#resolução).
+
+<a id="describe-oracle"></a>
+
+#### DESCRIBE (SQL*Plus)
+
+Consultar definição de colunas pelo cliente.
+
+**Consultar:** [Oracle - DESCRIBE (SQL*Plus)](oracle/fundamentals.md#clientes).
 
 <a id="df-du-lsblk"></a>
 
@@ -876,6 +951,14 @@ Configurar parâmetros de conexão com o driver MySQL.
 
 **Consultar:** [Go - database/sql: Configurar o driver MySQL](../languages/go/database-sql.md#driver).
 
+<a id="dual-oracle"></a>
+
+#### DUAL (Oracle)
+
+Avaliar expressões SQL sem tabela de negócio.
+
+**Consultar:** [Oracle - DUAL (Oracle)](oracle/queries.md#select).
+
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>
 
@@ -922,6 +1005,14 @@ Definir valores de ambiente na imagem.
 Formatar uma mensagem de erro em Go.
 
 **Consultar:** [Go - fmt: fmt.Errorf()](../languages/go/standard-library/fmt.md#fmterrorf).
+
+<a id="exists-any-all-oracle"></a>
+
+#### EXISTS / ANY / ALL (Oracle)
+
+Comparar resultados de subconsultas e testar existência.
+
+**Consultar:** [Oracle - EXISTS / ANY / ALL (Oracle)](oracle/queries.md#subconsultas).
 
 <a id="expiracao-ttl-redis"></a>
 
@@ -1010,6 +1101,14 @@ Receber entrada do usuário.
 
 **Consultar:** [Go - fmt: fmt.Scan()](../languages/go/standard-library/fmt.md#fmtscan).
 
+<a id="for-update-oracle"></a>
+
+#### FOR UPDATE (Oracle)
+
+Bloquear registros e tratar concorrência de transações.
+
+**Consultar:** [Oracle - FOR UPDATE (Oracle)](oracle/transactions.md#lock).
+
 <a id="formatadores-go-verbos-s-d-f-v"></a>
 
 #### Formatadores Go (verbos %s, %d, %f, %v)
@@ -1033,6 +1132,30 @@ Instruções de construção de imagens Docker.
 Buscar texto usando índices de texto completo.
 
 **Consultar:** [MySQL - consultas: FULLTEXT - busca textual nativa](mysql-queries.md#fulltext) · [Sphinx Search: SphinxQL x MySQL FULLTEXT](sphinx.md#mysql).
+
+<a id="funcoes-caracteres-oracle"></a>
+
+#### Funções de caracteres (Oracle)
+
+Transformar, medir, preencher e substituir texto.
+
+**Consultar:** [Oracle - Funções de caracteres (Oracle)](oracle/functions.md#caracteres).
+
+<a id="funcoes-data-oracle"></a>
+
+#### Funções de data (Oracle)
+
+Calcular datas, meses, limites e períodos.
+
+**Consultar:** [Oracle - Funções de data (Oracle)](oracle/functions.md#datas).
+
+<a id="funcoes-numericas-oracle"></a>
+
+#### Funções numéricas (Oracle)
+
+Arredondar, truncar e calcular resto.
+
+**Consultar:** [Oracle - Funções numéricas (Oracle)](oracle/functions.md#numericas).
 
 <a id="funcoes-variadicas-go"></a>
 
@@ -1201,6 +1324,14 @@ Localizar linhas por conteúdo e pesquisar arquivos.
 
 **Consultar:** [Linux - texto: grep - localizar linhas por conteúdo](linux/text-tools.md#grep) · [Linux - arquivos: Localizando arquivos e conteúdo](linux/files-and-storage.md#busca).
 
+<a id="group-by-having-oracle"></a>
+
+#### GROUP BY / HAVING (Oracle)
+
+Agrupar linhas e filtrar resultados agregados.
+
+**Consultar:** [Oracle - GROUP BY / HAVING (Oracle)](oracle/queries.md#agregacao).
+
 <a id="group-concat"></a>
 
 #### GROUP_CONCAT
@@ -1319,6 +1450,14 @@ Investigar cache de páginas, espera de locks e memória.
 
 **Consultar:** [MySQL - administração: Buffer pool e timeouts](mysql-admin.md#buffer-pool).
 
+<a id="dml-oracle"></a>
+
+#### INSERT / UPDATE / DELETE (Oracle)
+
+Inserir, modificar ou excluir dados com controle transacional.
+
+**Consultar:** [Oracle - INSERT / UPDATE / DELETE (Oracle)](oracle/transactions.md#insert).
+
 <a id="insert-ignore-insert-select"></a>
 
 #### INSERT IGNORE / INSERT SELECT
@@ -1382,6 +1521,14 @@ Construir imagem Java e investigar aplicação em execução.
 
 **Consultar:** [Dockerfile: Java](dockerfile.md#java) · [Docker: Diagnóstico de aplicações Java](docker.md#diagnóstico-de-aplicações-java).
 
+<a id="joins-oracle"></a>
+
+#### JOIN, INNER, LEFT, RIGHT, FULL, CROSS (Oracle)
+
+Combinar tabelas com junções internas, externas e cruzadas.
+
+**Consultar:** [Oracle - JOIN, INNER, LEFT, RIGHT, FULL, CROSS (Oracle)](oracle/queries.md#joins).
+
 <a id="journalctl"></a>
 
 #### journalctl
@@ -1444,6 +1591,14 @@ Ler arquivos longos paginados e buscar texto.
 
 **Consultar:** [Linux - texto: less - visualizar por páginas](linux/text-tools.md#less).
 
+<a id="like-escape-oracle"></a>
+
+#### LIKE / ESCAPE (Oracle)
+
+Pesquisar padrões e caracteres literais, combinando filtros.
+
+**Consultar:** [Oracle - LIKE / ESCAPE (Oracle)](oracle/queries.md#filtros).
+
 <a id="linux"></a>
 
 #### Linux
@@ -1499,6 +1654,14 @@ Sintaxe, exemplos de formatação, links, imagens e tabelas.
 
 **Consultar:** [Markdown](markdown.md).
 
+<a id="mascaras-oracle"></a>
+
+#### Máscaras de data e número (Oracle)
+
+Formatar valores com FM, FX, NLS e modelos de conversão.
+
+**Consultar:** [Oracle - Máscaras de data e número (Oracle)](oracle/functions.md#conversao).
+
 <a id="media-queries"></a>
 
 #### Media queries
@@ -1514,6 +1677,14 @@ Ajustar estilos de acordo com a largura da tela.
 Monitorar memória, processos e limites dos containers.
 
 **Consultar:** [Linux - sistema: Processos e memória](linux/system.md#processos) · [Docker: Limites de CPU e memória](docker.md#limites-de-cpu-e-memória) · [Linux - diagnóstico: Recursos e processos](linux/performance-troubleshooting.md#recursos).
+
+<a id="merge-oracle"></a>
+
+#### MERGE (Oracle)
+
+Inserir ou atualizar registros de acordo com correspondência.
+
+**Consultar:** [Oracle - MERGE (Oracle)](oracle/transactions.md#merge).
 
 <a id="mkdir-touch"></a>
 
@@ -1626,6 +1797,30 @@ Exemplo de imagem Node.js e Compose com MySQL.
 
 **Consultar:** [Dockerfile: Node](dockerfile.md#node) · [Docker Compose - exemplos: Node.js e MySQL - healthcheck](docker-compose-examples.md#node-mysql).
 
+<a id="normalizacao-oracle"></a>
+
+#### Normalização (modelo relacional)
+
+Compreender primeira, segunda e terceira formas normais.
+
+**Consultar:** [Oracle - Normalização (modelo relacional)](oracle/fundamentals.md#relacional).
+
+<a id="nulls-first-last-oracle"></a>
+
+#### NULLS FIRST / NULLS LAST (Oracle)
+
+Controlar posição de valores nulos na ordenação.
+
+**Consultar:** [Oracle - NULLS FIRST / NULLS LAST (Oracle)](oracle/queries.md#ordenacao).
+
+<a id="nvl-coalesce-oracle"></a>
+
+#### NVL, NVL2, NULLIF, COALESCE (Oracle)
+
+Tratar ausência de valor e selecionar alternativas.
+
+**Consultar:** [Oracle - NVL, NVL2, NULLIF, COALESCE (Oracle)](oracle/functions.md#nulos).
+
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>
 
@@ -1648,6 +1843,22 @@ Inspecionar e verificar certificados e conexões TLS.
 Consultar modelos SQL/PLSQL de objetos, privilégios e funções.
 
 **Consultar:** [Oracle - Oracle Database](oracle/README.md).
+
+<a id="order-by-oracle"></a>
+
+#### ORDER BY (Oracle)
+
+Ordenar resultados, incluindo critérios de desempate.
+
+**Consultar:** [Oracle - ORDER BY (Oracle)](oracle/queries.md#ordenacao).
+
+<a id="outer-join-legado-oracle"></a>
+
+#### Outer join legado (+)
+
+Interpretar a sintaxe antiga e converter para ANSI JOIN.
+
+**Consultar:** [Oracle - Outer join legado (+)](oracle/queries.md#outer-legado).
 
 <a id="overlayfs"></a>
 
@@ -1839,6 +2050,14 @@ Referência de REST, restrições, maturidade e representações.
 
 **Consultar:** [REST](architecture/rest.md).
 
+<a id="round-trunc-mod-oracle"></a>
+
+#### ROUND / TRUNC / MOD (Oracle)
+
+Aplicar arredondamento, truncamento e resto.
+
+**Consultar:** [Oracle - ROUND / TRUNC / MOD (Oracle)](oracle/functions.md#numericas).
+
 <div align="right"><a href="#sumário">Sumário [↑]</a></div>
 <div align="center">· · ·</div>
 
@@ -1861,6 +2080,14 @@ Substituir texto, usar grupos e editar arquivos.
 Evitar versionar credenciais e incluir segredos na imagem.
 
 **Consultar:** [Docker - segurança: Credenciais e dados sensíveis](docker-security.md#segredos) · [Git - commits: Preparando um commit coeso](git/commit-workflow.md#staging).
+
+<a id="select-distinct-oracle"></a>
+
+#### SELECT / DISTINCT (Oracle)
+
+Consultar dados e eliminar duplicatas na projeção.
+
+**Consultar:** [Oracle - SELECT / DISTINCT (Oracle)](oracle/queries.md#select).
 
 <a id="senha-passwd"></a>
 
@@ -1974,6 +2201,14 @@ Técnicas de agregação, comparação, inserção, hierarquia e busca textual.
 
 **Consultar:** [MySQL - consultas](mysql-queries.md).
 
+<a id="sqlplus-oracle"></a>
+
+#### SQL*Plus, DEFINE e VERIFY
+
+Usar o cliente e distinguir substituição de bind variables.
+
+**Consultar:** [Oracle - SQL*Plus, DEFINE e VERIFY](oracle/fundamentals.md#substituicao).
+
 <a id="ssh"></a>
 
 #### SSH
@@ -2021,6 +2256,14 @@ Investigar chamadas de sistema de processos em execução.
 Armazenar, recuperar e listar valores.
 
 **Consultar:** [Redis: Strings, chaves e consulta](redis.md#strings).
+
+<a id="subconsultas-oracle"></a>
+
+#### Subconsultas (Oracle)
+
+Usar subconsultas escalares, correlatas e de múltiplas linhas.
+
+**Consultar:** [Oracle - Subconsultas (Oracle)](oracle/queries.md#subconsultas).
 
 <a id="subshell"></a>
 
@@ -2101,6 +2344,22 @@ Consultar e configurar fusos horários nos ambientes.
 
 **Consultar:** [PHP - configuração: Timezone, upload e execução](../languages/php/configuration.md#diretivas) · [Linux - sistema: Hostname, relógio e usuários](linux/system.md#identidade) · [MySQL - administração: Metadados, tamanho e configurações](mysql-admin.md#inventário).
 
+<a id="tipos-dados-oracle"></a>
+
+#### Tipos de dados (Oracle)
+
+Consultar precisão, escala, texto, data, timestamp e intervalos.
+
+**Consultar:** [Oracle - Tipos de dados (Oracle)](oracle/fundamentals.md#tipos).
+
+<a id="to-char-date-number-oracle"></a>
+
+#### TO_CHAR / TO_DATE / TO_NUMBER (Oracle)
+
+Converter valores usando máscaras explícitas.
+
+**Consultar:** [Oracle - TO_CHAR / TO_DATE / TO_NUMBER (Oracle)](oracle/functions.md#conversao).
+
 <a id="tree"></a>
 
 #### tree
@@ -2140,6 +2399,14 @@ Investigar métricas, índices, memória e gargalos.
 
 ### U
 
+<a id="operadores-conjunto-oracle"></a>
+
+#### UNION, UNION ALL, INTERSECT, MINUS (Oracle)
+
+Combinar conjuntos e distinguir duplicidade e diferença.
+
+**Consultar:** [Oracle - UNION, UNION ALL, INTERSECT, MINUS (Oracle)](oracle/queries.md#conjuntos).
+
 <a id="update-alternatives"></a>
 
 #### update-alternatives
@@ -2170,6 +2437,14 @@ Consultar contas e alterar senha.
 <a id="letra-v"></a>
 
 ### V
+
+<a id="bind-variables-oracle"></a>
+
+#### Variáveis de bind (Oracle)
+
+Distinguir parâmetros ligados ao driver e substituição do cliente.
+
+**Consultar:** [Oracle - Variáveis de bind (Oracle)](oracle/fundamentals.md#substituicao).
 
 <a id="variaveis-do-shell"></a>
 
@@ -2225,6 +2500,14 @@ Desenvolver remotamente e organizar o Explorer.
 Testar notificações HTTP de serviços externos localmente com ngrok.
 
 **Consultar:** [ngrok: Quando utilizar](ngrok.md#fluxo) · [ngrok: Abrir e encerrar um túnel](ngrok.md#uso).
+
+<a id="where-in-between-oracle"></a>
+
+#### WHERE / IN / BETWEEN (Oracle)
+
+Filtrar linhas e considerar lógica de três valores.
+
+**Consultar:** [Oracle - WHERE / IN / BETWEEN (Oracle)](oracle/queries.md#filtros).
 
 <a id="wordpress-e-mysql-compose"></a>
 
